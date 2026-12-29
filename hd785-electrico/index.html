@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Circuitos eléctricos HD785-7</title>
+<meta name="claude:search" content="Visor interactivo de los circuitos eléctricos del camión Komatsu HD785-7. Muestra las 19 láminas del plano con seguimiento de cables por número y color, los códigos de falla en español con causas, mediciones y diagrama, códigos de acceso y de monitoreo, ubicación de conectores y fusibles. Todo está enlazado y tiene buscador.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171a);--ink:light-dark(#16191c,#eceff1);--soft:light-dark(#f1f2f0,#1f2428);--mut:light-dark(#555c61,#a9b2b8);--ln:light-dark(#c9cdca,#3a4247);--yel:#f7b500;--foc:light-dark(#1769d2,#4d9dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}button,select,input{font:600 16px Barlow,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:6px;min-height:44px;padding:6px 14px}button{cursor:pointer}select{max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:3px solid var(--foc);outline-offset:2px}[hidden]{display:none!important}
+.w{max-width:1500px;margin:auto;padding-inline:16px}ul,ol{padding-inline-start:22px}li{padding-block:2px}h2{font-size:26px;line-height:1.12}h3{font-size:18px;line-height:1.25}.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--yel);color:#16191c}header .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-block:12px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.05;font-weight:700}h1 span{font-weight:500}.find{position:relative;flex:1 1 300px;max-width:560px}.find input{width:100%;background:#fff;color:#16191c;border-color:#16191c;font-weight:500}
+#tk{display:flex;flex-wrap:wrap;gap:6px}#tk button{background:transparent;color:#16191c;border-color:#16191c}#tk button[aria-pressed=true]{background:#16191c;color:#fff}@media(max-width:600px){#tk{gap:5px}#tk button{padding:4px 8px;font-size:15px;white-space:nowrap}}
+#res{position:absolute;z-index:9;inset-inline:0;top:48px;max-height:62vh;overflow:auto;background:var(--bg);color:var(--ink);border:1.5px solid var(--ln);border-radius:6px}#res button{display:flex;gap:12px;justify-content:space-between;width:100%;text-align:start;border:0;border-bottom:1px solid var(--ln);border-radius:0;font-weight:500;line-height:1.3;align-items:center}#res span{color:var(--mut);font-size:14px;flex:none;max-width:40%}#res p{padding:12px 14px;color:var(--mut)}
+#nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1.5px solid var(--ln);padding-top:6px}#nav button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;padding-inline:12px}#nav button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--yel)}
+#bk{margin-top:10px}
+</style>
+<header><div class="w"><h1>Circuitos eléctricos <span>HD785-7</span></h1><div id="tk" role="group" aria-label="Camión" hidden><button data-u="../930e/#lamina-1">930E-4SE</button><button data-u="../930e/#at-lamina-1">930E-4AT</button><button data-u="../930e/#980-lamina-8">980E-5</button><button aria-pressed="true">HD785-7</button></div><div class="find"><input id="q" type="search" autocomplete="off" placeholder="Buscar CA111, ATC1, 32500, freno" aria-label="Buscar código, conector, circuito o monitoreo"><div id="res" hidden></div></div></div></header>
+<main class="w">
+<div id="load" style="padding-block:40px"><h2 id="lt">Cargando los circuitos</h2><p id="lp">Un momento.</p><form id="kf" hidden style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding-top:14px"><label for="key" style="flex:1 1 220px">Llave del plano<input id="key" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" style="width:100%;font-weight:500"></label><button>Abrir</button></form></div>
+<div id="ui" hidden>
+<div id="nav" role="group" aria-label="Sección"><button data-v="planos">Planos</button><button data-v="cod">Códigos de falla</button><button data-v="acc">Acceso y monitoreo</button><button data-v="ubi">Ubicaciones</button><button data-v="fus">Fusibles</button><button data-v="pin">Pines</button></div>
+<button id="bk" hidden></button>
+<style>
+#lay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding-block:12px 30px}.bar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}.bar select{flex:1 1 220px}.bar button{padding-inline:12px}
+.vw{position:relative;height:min(72vh,860px);border:1.5px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--bg);scroll-margin-top:8px}.vw canvas{display:block;width:100%;height:100%;touch-action:none}.vw .zz{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}.zz button{width:46px;padding:0;font-size:20px}
+.vw.big{position:fixed;inset:0;z-index:20;height:auto;border-radius:0;border:0}aside{max-height:80vh;overflow:auto}aside h2{margin-bottom:4px}
+.sw{display:inline-block;width:46px;height:14px;border-radius:7px;border:1.5px solid var(--mut);vertical-align:-1px;margin-inline-end:8px}.ch{display:flex;flex-wrap:wrap;gap:6px;padding-block:6px 12px}.ch button{min-height:40px;padding:4px 12px}.ls button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:9px 0;font-weight:500;line-height:1.35}.ls b{font-weight:700}
+@media(max-width:1000px){#lay{grid-template-columns:minmax(0,1fr)}.vw{height:58vh}aside{max-height:none}}
+</style>
+<div id="lay"><section><div class="bar"><select id="sh" aria-label="Lámina"></select><button id="pv" aria-label="Lámina anterior">‹</button><button id="nx" aria-label="Lámina siguiente">›</button><button id="tc" aria-pressed="true">Colores</button></div>
+<div class="vw" id="vw"><canvas id="cv" tabindex="0" aria-label="Plano. Toca un cable o conector para seguirlo"></canvas><div class="zz"><button id="zb" aria-label="Pantalla completa">⛶</button><button id="zi" aria-label="Acercar">+</button><button id="zo" aria-label="Alejar">−</button><button id="zf" aria-label="Ver completo">▢</button></div></div></section><aside id="inf" aria-live="polite"></aside></div>
+<style>
+#vo{padding-block:16px 40px;max-width:980px}#vo>h2{margin-bottom:8px}#vo h3{margin:20px 0 6px}.lk{display:inline;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:var(--foc);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:start}
+.it{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:11px 0;font-weight:500;line-height:1.35}.it b{font-size:17px}.it small{display:block;color:var(--mut);font-size:14px}
+.go{background:#fff2c4;color:#16191c;border-radius:6px;padding:12px 14px;font-size:17px;margin-block:10px}.go .lk{color:#0b4fa8}.wa{border:1.5px solid var(--yel);border-radius:6px;padding:10px 14px;margin-block:10px}
+.ca{border:1.5px solid var(--ln);border-radius:8px;margin-block:12px;overflow:hidden}.ca>div:first-child{background:var(--soft);padding:10px 14px;font-weight:600;font-size:17px;line-height:1.3}.ca .bd{padding:4px 14px 10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:start;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--ln)}tr:last-child>td{border-bottom:0}.ca td.st{padding-block:10px}.v{font-weight:700}
+.fg{display:block;width:100%;border:1.5px solid var(--ln);border-radius:8px;padding:8px;background:var(--bg);margin-block:8px;height:auto}.fg svg{display:block;width:100%;height:auto;max-height:70vh}.fg span{display:block;font-size:14px;font-weight:500;color:var(--mut)}
+.tb{overflow-x:auto}.tb td{border:1px solid var(--ln);padding:6px 8px}.id{font-size:40px;font-weight:700;line-height:1.1;letter-spacing:.06em}details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding-block:12px;font-weight:600;font-size:17px}details>div{padding-bottom:16px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px}.fl input{flex:1 1 220px}.fl select{flex:1 1 180px}
+.mo td:first-child{white-space:nowrap;font-weight:700}.mo small{color:var(--mut);display:block}img{max-width:100%;height:auto;border-radius:6px}:root[data-theme=dark] img{filter:invert(.88)}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}dialog .vw{height:100%;border:0;border-radius:0}#dx{position:absolute;right:10px;top:10px;z-index:2}
+.hi{background:#fff2c4;color:#16191c}.hi small{color:#16191c}
+@media(max-width:600px){.it{grid-template-columns:84px minmax(0,1fr)}h2{font-size:23px}.ca .bd{padding-inline:12px}td{padding-right:8px}}
+</style>
+<div id="vo" hidden></div>
+<p class="mut" style="font-size:14px;padding-block:10px 30px;border-top:1px solid var(--ln)">Fuente: manual de taller HD785-7 SEN05900-01, serie 30001 en adelante. Textos traducidos del manual. Antes de intervenir, compara el valor con la página indicada en cada ficha. <button id="fg" class="lk" hidden>Olvidar la llave en este equipo</button></p>
+</div></main>
+<dialog id="dl" aria-label="Diagrama ampliado"><button id="dx">Cerrar</button><div class="vw"><canvas id="dc" tabindex="0" aria-label="Diagrama ampliado"></canvas><div class="zz"><button id="di" aria-label="Acercar">+</button><button id="do" aria-label="Alejar">−</button><button id="df" aria-label="Ver completo">▢</button></div></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const CN={B:'negro',Br:'café',G:'verde',Gr:'gris',L:'azul',Lg:'verde claro',O:'naranja',P:'rosado',R:'rojo',Sb:'celeste',V:'violeta',W:'blanco',Y:'amarillo'};
+const CC={B:'#111',Br:'#8a5a2b',G:'#0f9a3c',Gr:'#8b9094',L:'#1f5fe0',Lg:'#7ad13c',O:'#f07a13',P:'#f58ab8',R:'#e0201b',Sb:'#4cc3ee',V:'#8a3fd1',W:'#fff',Y:'#f3cf00'};
+const ca=c=>c?(c.match(/[A-Z][a-z]?/g)||[]).filter(x=>CN[x]):[];
+const cn=c=>{const a=ca(c);return a.length?CN[a[0]]+(a[1]?' con franja '+CN[a[1]]:''):'color no indicado'};
+const sw=c=>{const a=ca(c);return a.length?`<span class="sw" style="background:${a[1]?`linear-gradient(${CC[a[0]]} 34%,${CC[a[1]]} 34% 66%,${CC[a[0]]} 66%)`:CC[a[0]]}"></span>`:''};
+const css=()=>getComputedStyle(document.body).color,dark=()=>getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)';
+let D,LY,FG,PN,key=null,view='planos',arg=null,sheet=1905,sel=null,net=-1,cx=null,colors=true,trail=[],P={},RC={},MCO={},FN={},rx;
+const SYS={ENG:'Motor',TM:'Transmisión',BK:'Frenos y retardador',MON:'Monitor',ABS:'ABS y escalera',VHMS:'VHMS',PLC:'Prelubricación'},HC={E:'eléctrica',M:'mecánica'};
+const TIT={planos:'Planos',cod:'Códigos de falla',acc:'Acceso y monitoreo',ubi:'Ubicaciones',fus:'Fusibles',pin:'Pines'};
+
+// visor de trazos con zoom
+function Viewer(cv,draw,tap){
+ const c=cv.getContext('2d'),v={x:0,y:0,s:1},pt=new Map;let W=0,H=0,box=[0,0,100,100],mv=0,g=null,tm=0,snap=document.createElement('canvas'),sv=null,raf=0,dp=1;
+ const mn=()=>Math.min(W/(box[2]-box[0]),H/(box[3]-box[1]));
+ const full=()=>{if(!W)return;c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);c.setTransform(dp*v.s,0,0,dp*v.s,dp*v.x,dp*v.y);draw(c,v.s,v);snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0);sv={...v}};
+ const quick=()=>{clearTimeout(tm);tm=setTimeout(full,110);if(raf||!sv)return;raf=requestAnimationFrame(()=>{raf=0;if(!sv)return;const k=v.s/sv.s;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(snap,(v.x-sv.x*k)*dp,(v.y-sv.y*k)*dp,cv.width*k,cv.height*k)})};
+ const clamp=()=>{const m=60;v.x=Math.min(W-m-box[0]*v.s,Math.max(m-box[2]*v.s,v.x));v.y=Math.min(H-m-box[1]*v.s,Math.max(m-box[3]*v.s,v.y))};
+ const zoom=(k,x=W/2,y=H/2)=>{const s=Math.min(1.2,Math.max(mn()*.8,v.s*k));k=s/v.s;v.x=x-(x-v.x)*k;v.y=y-(y-v.y)*k;v.s=s;clamp();quick()};
+ const fit=b=>{b=b||box;const s=Math.min(.35,Math.max(mn()*.8,Math.min(W/(b[2]-b[0]),H/(b[3]-b[1]))*.96));v.s=s;v.x=W/2-(b[0]+b[2])/2*s;v.y=H/2-(b[1]+b[3])/2*s;full()};
+ const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return false;const n=!W;const ox=W,oy=H;W=r.width;H=r.height;dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;if(n)fit();else{v.x+=(W-ox)/2;v.y+=(H-oy)/2;full()}return true};
+ const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}pt.set(e.pointerId,xy(e));mv=pt.size===1?0:99;g=null});
+ cv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const a=pt.get(e.pointerId),b=xy(e);if(pt.size===1){mv+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(mv>6){v.x+=b[0]-a[0];v.y+=b[1]-a[1];clamp();quick()}pt.set(e.pointerId,b)}else{pt.set(e.pointerId,b);const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(g){v.x+=m[0]-g[1][0];v.y+=m[1]-g[1][1];zoom(d/g[0],m[0],m[1])}g=[d,m]}});
+ const up=e=>{if(!pt.delete(e.pointerId))return;g=null;if(e.type==='pointerup'&&!pt.size&&mv<=6&&tap){const[x,y]=xy(e);tap((x-v.x)/v.s,(y-v.y)/v.s,14/v.s)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),...xy(e))},{passive:false});
+ cv.addEventListener('keydown',e=>{const k={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(k){v.x+=k[0];v.y+=k[1];clamp();quick();e.preventDefault()}else if(e.key==='+')zoom(1.4);else if(e.key==='-')zoom(.7)});
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ return{full,fit,zoom,size,set(b){box=b;size();if(W)fit()}}}
+
+const pth=o=>o._p||(o._p=new Path2D(o.bg||o.d));
+const near=(x,y,b)=>Math.hypot(Math.max(b[0]-x,0,x-b[2]),Math.max(b[1]-y,0,y-b[3]));
+function seg(x,y,a){let m=1e9;for(let i=0;i<a.length;i+=4){const dx=a[i+2]-a[i],dy=a[i+3]-a[i+1],l=dx*dx+dy*dy;let t=l?((x-a[i])*dx+(y-a[i+1])*dy)/l:0;t=t<0?0:t>1?1:t;const d=Math.hypot(x-a[i]-t*dx,y-a[i+1]-t*dy);if(d<m)m=d}return m}
+const lines=(c,a)=>{c.beginPath();for(let i=0;i<a.length;i+=4){c.moveTo(a[i],a[i+1]);c.lineTo(a[i+2],a[i+3])}c.stroke()};
+const wcol=(k,d)=>k==='B'?(d?'#e9edef':'#111'):k==='W'?(d?'#fff':'#aab0b4'):CC[k];
+const box=(c,b,s,f)=>{const p=8;c.fillStyle='#f7b50066';c.strokeStyle='#e07b00';c.lineWidth=Math.max(6,2.5/s);c.beginPath();c.rect(b[0]-p,b[1]-p,b[2]-b[0]+2*p,b[3]-b[1]+2*p);if(f)c.fill();c.stroke()};
+const isOn=w=>sel&&(w[0].includes(sel));
+function drawSheet(c,s){const p=P[sheet];if(!p||!p.bg)return;const d=dark();c.lineCap=c.lineJoin='round';
+ if(p.W)p.W.forEach((w,i)=>{if(isOn(w)||i===net){c.strokeStyle='#f7b500aa';c.lineWidth=Math.max(26,9/s);lines(c,w[2])}});
+ if(cx)for(const q of p.cn)if(q[0]===cx)box(c,q[1],s,1);
+ c.strokeStyle=css();c.lineWidth=Math.max(3,.55/s);c.globalAlpha=sel||cx||net>=0?.75:1;c.stroke(pth(p));c.globalAlpha=1;
+ c.fillStyle=css();for(const q of p.d){c.beginPath();c.arc(q[0],q[1],q[2],0,7);c.fill()}
+ p.W.forEach((w,i)=>{const on=isOn(w)||i===net;if(!on&&!colors)return;const a=ca(w[1]);if(!a.length&&!on)return;const lw=on?Math.max(12,3.4/s):Math.max(8,1.6/s);c.strokeStyle=a.length?wcol(a[0],d):'#e07b00';c.lineWidth=lw;lines(c,w[2]);if(a[1]){c.strokeStyle=wcol(a[1],d);c.lineWidth=lw*.34;lines(c,w[2])}});
+ if(sel)for(const l of p.lb)if(l[0].match(/^[LC]?\d+/)?.[0]===sel)box(c,l[4],s)}
+function tapSheet(x,y,t){const p=P[sheet];let b=[t*1.3,null];const k=(d,f)=>{if(d<b[0])b=[d,f]};
+ for(const q of p.cn)k(near(x,y,q[1]),()=>{cx=q[0];sel=null;net=-1});
+ for(const l of p.lb)k(near(x,y,l[4]),()=>pick(l[0],l[5]));
+ p.W.forEach((w,i)=>k(seg(x,y,w[2])+t*.15,()=>pick(w[0][0]||'',i)));
+ if(b[1])b[1]();else{sel=cx=null;net=-1}info();V.full()}
+const pick=(c,i)=>{const m=/^[LC]?\d+/.exec(c);cx=null;sel=m?m[0]:null;net=m?-1:i};
+let V,U,Z,ul=0,zo=null;
+
+async function bytes(r,say){const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;if(say)$('lp').textContent=(n/1e6).toFixed(1).replace('.',',')+' MB recibidos'}return new Uint8Array(await new Blob(c).arrayBuffer())}
+async function get(f,say){const r=await fetch(f+(key?'.enc':'.json'));if(!r.ok)throw Error('red');const b=await bytes(r,say);if(!key)return JSON.parse(new TextDecoder().decode(b));const k=await crypto.subtle.importKey('raw',new Uint8Array(key.match(/../g).map(h=>parseInt(h,16))),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));return JSON.parse(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+const once={};const load=f=>once[f]??=get(f).catch(e=>{delete once[f];throw e});
+
+// enlaces dentro del texto
+const A=(v,a,t)=>`<button class="lk" data-g="${v}" data-a="${E(a)}">${E(t)}</button>`;
+function lk(s,noc){let o='',i=0;for(const m of s.matchAll(rx)){let r=null;const t=m[0];
+ if(m[1]){r=RC[m[1]]?A('cod',m[1],t):/[*@]/.test(m[1])?A('pat',m[1],t):XC[m[1]]?A('pat',m[1],t):null}
+ else if(m[2])r=MCO[m[2]]?A('mon',m[2],t):null;else if(m[3])r=A('fus',m[3]+'-'+m[4],t);else if(m[5]&&!noc)r=A('cx',m[5],t);
+ if(r){o+=E(s.slice(i,m.index))+r;i=m.index+t.length}}return o+E(s.slice(i))}
+let XC={};
+const para=(L,noc)=>{let o='',u=[];const f=()=>{if(u.length){o+='<ul>'+u.map(x=>`<li>${x}</li>`).join('')+'</ul>';u=[]}};for(const l of L)if(/^[•★]/.test(l))u.push(lk(l.slice(1).trim(),noc));else{f();o+=`<p>${lk(l,noc)}</p>`}f();return o};
+const chips=(a,v,f=x=>x)=>`<div class="ch">${a.map(x=>`<button data-g="${v}" data-a="${E(x)}">${E(f(x))}</button>`).join('')}</div>`;
+const svg=(f,b)=>`<svg viewBox="${b||`-40 -40 ${f.w+80} ${f.h+80}`}" aria-hidden="true"><path d="${f.d}" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>`;
+const rows=(R,k='')=>`<table class="${k}">${R.map(r=>`<tr>${r.map(c=>`<td${c[1]>1?` rowspan="${c[1]}"`:''}${c[2]>1?` colspan="${c[2]}"`:''}${r.length===1?' class="st"':''}>${para(c[0])}</td>`).join('')}</tr>`).join('')}</table>`;
+const H={tro:'Falla',con:'Qué detectó el controlador',ctl:'Qué hace el controlador',pro:'Qué se nota en el equipo',rel:'Datos para el diagnóstico',fai:'Falla'};
+
+function ficha(c){const r=RC[c];if(!r)return cods();let o=`<h2>${E(r.c)}</h2><p style="font-size:19px;font-weight:600;line-height:1.3">${E(r.t)}</p><p class="mut">${[r.sys&&SYS[r.sys],r.hc&&'Falla '+HC[r.hc],'Manual página '+r.p].filter(Boolean).join(', ')}</p>`;
+ if(D.ACC[r.act])o+=`<div class="go"><b>${r.act}</b> ${E(D.ACC[r.act])}</div>`;
+ if(r.ref.length)o+=`<h3>Códigos relacionados</h3>`+chips(r.ref,'cod');
+ const by=D.R.filter(x=>x.ref.includes(r.c)&&!r.ref.includes(x.c)).map(x=>x.c);if(by.length)o+=`<h3>Otros códigos que derivan a este</h3>`+chips(by,'cod');
+ let fg=0;for(const b of r.b){
+ if(b.k==='h')for(const k of['fai','tro','con','ctl','pro','rel'])if(b.f[k]){const L=b.f[k];if(k==='tro'&&b===r.b[0]&&L.length===1)continue;o+=`<h3>${H[k]}</h3>`+para(L)}
+ if(b.k==='c')o+=`<h3>Causas y mediciones, en orden</h3>`+b.c.map(z=>`<div class="ca"><div>${E(z.n?z.n+'. ':'')}${lk(z.t.join(' '))}</div><div class="bd">${rows(z.r)}</div></div>`).join('');
+ if(b.k==='d'){o+=(fg++?'':`<h3>Diagrama de este circuito</h3>`)+`<button class="fg" data-f="${b.i}" aria-label="Ampliar diagrama"></button>`}
+ if(b.k==='x')o+=para(b.L);
+ if(b.k==='t')o+=`<div class="tb">${rows(b.r)}</div>`}
+ if(r.mo.length)o+=`<h3>Códigos de monitoreo para revisar</h3><div class="ls">${r.mo.map(m=>`<button data-g="mon" data-a="${m}"><b>${m}</b> ${E(MCO[m][2])}</button>`).join('')}</div>`;
+ if(r.cn.length)o+=`<h3>Conectores y componentes</h3>`+chips(r.cn,'cx');
+ if(r.fu.length)o+=`<h3>Fusibles</h3>`+chips([...new Set(r.fu.map(f=>f[0]+'-'+f[1]))],'fus',x=>{const[a,b]=x.split('-'),n=fnum(a,+b);return `${a} terminal ${b}, fusible ${n}`});
+ return o}
+const base={BT1:0,BT2:10,BT3:25,BT4:40},fnum=(b,t)=>base[b]+Math.ceil(t/2);
+let F={q:'',s:'',a:''};
+const list=()=>{const w=norm(F.q).split(/\s+/).filter(Boolean),pat=/[*@]/.test(F.q)||XC[F.q]?new RegExp('^'+F.q.replace(/\*/g,'.+').replace(/[.]{0}@/g,'.')+'$','i'):null;
+ const T=[...D.R,...D.X.map(x=>({c:x[0],t:x[1],sys:x[2],act:x[3],k:'X',p:x[5]}))].filter(r=>(F.s===''||(F.s==='EE'?r.k==='E':r.sys===F.s))&&(!F.a||r.act===F.a)&&(!w.length||(pat?pat.test(r.c):w.every(k=>norm(r.c+' '+r.t+' '+(SYS[r.sys]||'')).includes(k)))));
+ return `<p class="mut">${T.length} ${T.length===1?'código':'códigos'}</p>`+T.map(r=>r.k==='X'?`<div class="it"><b>${E(r.c)}</b><span>${E(r.t)}<small>${r.act}, ${SYS[r.sys]}. Está en la tabla de la página ${r.p}, sin procedimiento en esta sección.</small></span></div>`:`<button class="it" data-g="cod" data-a="${E(r.c)}"><b>${E(r.c)}</b><span>${E(r.t)}<small>${[r.act,r.k==='E'?'Falla sin código':SYS[r.sys]].filter(Boolean).join(', ')}</small></span></button>`).join('')};
+const cods=()=>`<h2>Códigos de falla</h2><div class="fl"><input id="fq" type="search" autocomplete="off" placeholder="Código o palabra" aria-label="Filtrar códigos" value="${E(F.q)}"><select id="fs" aria-label="Sistema"><option value="">Todos los sistemas</option>${Object.entries(SYS).map(([k,v])=>`<option value="${k}"${F.s===k?' selected':''}>${v}</option>`).join('')}<option value="EE"${F.s==='EE'?' selected':''}>Fallas sin código (E-1 a E-26)</option></select><select id="fa" aria-label="Código de acción"><option value="">Toda acción</option>${['E01','E02','E03'].map(k=>`<option${F.a===k?' selected':''}>${k}</option>`).join('')}</select></div><div id="fl">${list()}</div>`;
+let MQ='',MS='';
+const tab=T=>`<table>${T.map(r=>`<tr><td class="v" style="width:34%">${E(r[0])}</td><td>${lk(r[1],1)}</td></tr>`).join('')}</table>`;
+const mlist=a=>{const w=norm(MQ).split(/\s+/).filter(Boolean);let o='';D.MS.forEach((s,i)=>{if(MS!==''&&+MS!==i)return;const L=D.MO.filter(m=>m[0]===i&&w.every(k=>norm(m[1]+' '+m[2]+' '+m[3]).includes(k)));if(L.length)o+=`<h3>${E(s[1])} <span class="mut">(${s[0]})</span></h3><table class="mo">${L.map(m=>`<tr${m[1]===a?' class="hi" id="mhi"':''}><td>${m[1]}</td><td>${E(m[2])}<small>${E(m[3])}</small>${m[1]===a?bits(a)+uses(a):D.BI[m[1]]||D.MC[m[1]]?`<button class="lk" data-g="mon" data-a="${m[1]}">Ver detalle</button>`:''}</td><td>${E(m[4])} ${E(m[5])}</td></tr>`).join('')}</table>`});return o||'<p>No hay códigos con ese texto.</p>'};
+const bits=a=>D.BI[a]?`<table>${D.BI[a].map(b=>`<tr><td>${b[0]}</td><td>${E(b[1])}</td></tr>`).join('')}</table>`:'';
+const uses=a=>D.MC[a]?`<p>Se usa en estos códigos de falla:</p>${chips(D.MC[a].map(i=>D.R[i].c),'cod')}`:'';
+const acc=a=>`<h2>Acceso al monitor</h2>`+D.AC.map((x,i)=>{const b=(x.w?`<p class="wa">${E(x.w)}</p>`:'')+(x.o?`<ol>${x.o.map(t=>`<li>${lk(t,1)}</li>`).join('')}</ol>`:'')+(x.t?tab(x.t):'')+(x.u?`<ul style="margin-top:8px">${x.u.map(t=>`<li>${lk(t,1)}</li>`).join('')}</ul>`:'')+(x.b?`<p style="padding-top:8px"><button data-j="mon">${x.b[0]}</button></p>`:'');return i?`<details${i<3&&!a?' open':''}><summary>${E(x.h)}</summary><div>${b}</div></details>`:`<div class="go"><b>${E(x.h)}</b><div class="id">${x.id}</div></div>${b}`}).join('')+`<h2 id="mon" style="padding-top:28px;scroll-margin-top:8px">Códigos de monitoreo</h2><p>Entra en 2 ITEMS y escribe el código, o búscalo en su sistema.</p><div class="fl"><input id="mq" type="search" autocomplete="off" placeholder="Código o dato" aria-label="Filtrar monitoreo" value="${E(MQ)}"><select id="ms" aria-label="Sistema"><option value="">Todos los sistemas</option>${D.MS.map((s,i)=>`<option value="${i}"${MS===String(i)?' selected':''}>${E(s[1])}</option>`).join('')}</select></div><div id="ml">${mlist(a)}</div>`;
+const fus=a=>{let B,n;if(a){const[b,t]=a.split('-');B=b;n=fnum(b,+t)}return`<h2>Fusibles</h2><p>En los diagramas y mediciones, el número entre paréntesis después de BT es el terminal, no el fusible. Cada fusible usa dos terminales.</p><img src="${D.IM.bt}" width="611" height="554" alt="Ubicación de las cajas BT1, BT2, BT3 y BT4 en la cabina">`+D.FT.map(g=>`<h3 id="${g[0]}">Caja ${g[0]}</h3><table><tr><th>N.º</th><th>Terminales</th><th>A</th><th>Alimenta</th></tr>${g[1].map(f=>{const k=f[0]-base[g[0]],T=[2*k-1,2*k],C=FN[f[0]]||[];return`<tr${f[0]===n?' class="hi" id="mhi"':''}><td class="v">${f[0]}</td><td>${T[0]}–${T[1]}</td><td>${f[1]}</td><td>${E(f[2])}<small class="mut" style="display:block">${E(f[3])}</small>${C.length?`<div>${C.map(c=>A('cod',c,c)).join(' ')}</div>`:''}</td></tr>`}).join('')}</table>`).join('')+`<h3>Disyuntores y fusibles sueltos</h3><img src="${D.IM.caja}" width="1148" height="567" alt="Caja de baterías con los disyuntores FUA1, FUA2, FUB1 y FUB2">${tab(D.FB.map(f=>[f[0],f[1]+'. '+f[2]]))}<h3>Fusible de la escalera motorizada</h3><img src="${D.IM.pf}" width="576" height="432" alt="Ubicación del fusible PF">`};
+const pin=a=>`<h2>Pines de los conectores</h2><p>Mira el conector por el lado donde entran los cables. Macho y hembra se refieren al pin.</p><div class="fl"><select id="pp" aria-label="Tipo de conector">${D.PT.map(p=>`<option value="${p[0]}"${p[0]===a?' selected':''}>${E(p[1])} (p. ${p[0]})</option>`).join('')}</select></div><button class="fg" data-pn="${a}" aria-label="Ampliar"></button>`;
+
+const btn=(v,a,t)=>`<button data-g="${v}" data-a="${E(a)}">${t}</button>`;
+const cnum=c=>/^[LC]/.test(c)?c.slice(1):c;
+const sname=n=>D.PL.find(p=>p[0]===+n)?.[1]||n;
+function card(k,here){const c=D.CX[k];if(!c)return'';const f=(c.f||[]).map(i=>D.R[i].c);return`<h2>${E(k)}</h2><p style="font-size:17px">${c.e.map(E).join('<br>')||'Sin descripción en la lista del manual'}</p><p class="mut">${[c.t==='Terminal'?'Terminal':c.t&&'Conector '+E(c.t),c.p&&/\d/.test(c.p)&&c.p+(c.p==='1'?' pin':' pines'),c.a.length&&'Cuadro '+c.a.join(', ')].filter(Boolean).join(', ')}</p>
+ ${c.l.length&&here!=='ubi'?`<h3>Dónde está</h3><div class="ch">${c.l.map(i=>btn('ubi',i+'/'+k,E(LYT[i]))).join('')}</div>`:''}
+ ${c.s.length?`<h3>En los planos</h3><div class="ch">${c.s.map(n=>btn('pl',n+'/'+k,E(sname(n)))).join('')}</div>`:''}
+ ${c.pg?`<h3>Numeración de pines</h3><div class="ch">${btn('pin',c.pg,E(D.PT.find(p=>p[0]===c.pg)[1]))}</div>`:''}
+ ${f.length?`<h3>Códigos que lo revisan</h3>${chips(f,'cod')}`:''}`}
+let LYT=[];
+function info(){const p=P[sheet];let o='';if(cx)o=card(cx,'pl');
+ else if(sel||net>=0){const z=sel?D.IX[sel]:null,w=net>=0?p.W[net]:null,c=z?z.c:w[1];o=`<h2>${sel?'Circuito '+E(cnum(sel)):'Cable sin número'}</h2>${[...new Set(z?[c,...Object.values(z.s).flat().map(q=>q[1])]:[c])].filter((x,i)=>x||!i).map(x=>`<p>${sw(x)}${E(cn(x))}${x?` (${E(x)})`:''}</p>`).join('')}`;
+ if(z){o+=`<h3>Láminas donde sigue</h3><div class="ch">${Object.keys(z.s).map(n=>`<button data-g="ci" data-a="${n}/${E(sel)}" aria-pressed="${+n===sheet}">${E(sname(n))}</button>`).join('')}</div>`;const L=Object.entries(z.s).sort((a,b)=>(+b[0]===sheet)-(+a[0]===sheet)).filter(e=>e[1].length);if(L.length)o+=`<h3>Tramos y a qué pin van</h3>`+L.map(([n,q])=>`<p class="mut" style="padding-top:8px">${E(sname(n))}</p><table>${q.map(t=>{const k=t[4];return`<tr><td class="v">${E(cnum(t[0]))}</td><td>${E([t[2]&&t[2]+' mm²',t[1]].filter(Boolean).join(' '))}</td><td>${k?A('cx',k,t[3].replace(',',' pin ')):E(t[3].replace(',',' pin '))}</td></tr>`}).join('')}</table>`).join('')}
+ else o+='<p>El plano no le pone número a este tramo.</p>'}
+ else{const C=[...new Set(p.cn.map(q=>q[0]))].sort();const W=[...new Set(p.W.flatMap(w=>w[0]))].sort((a,b)=>cnum(a)-cnum(b));o=`<h2>${E(p.t)}</h2><p>Toca un cable, su etiqueta o un conector. El circuito queda marcado en todas las láminas donde aparece.</p>${W.length?`<h3>Circuitos de esta lámina</h3><select id="cs" aria-label="Circuito"><option value="">Elegir circuito</option>${W.map(c=>`<option value="${c}">${cnum(c)}, ${cn(D.IX[c]?.c)}</option>`).join('')}</select>`:'<p class="wa">Los cables de esta lámina no traen número en el manual, así que no se pueden seguir al tocar.</p>'}${C.length?`<h3>Conectores</h3>${chips(C,'cs')}`:''}`}
+ $('inf').innerHTML=o;$('inf').scrollTop=0}
+async function goSheet(n,b){sheet=n;$('sh').value=n;if(!P[n]){$('inf').innerHTML='<p>Cargando lámina.</p>';try{P[n]=await load('p'+n)}catch(_){$('inf').innerHTML='<p class="wa">No se pudo descargar esta lámina. Revisa la conexión y elígela otra vez.</p>';return}}if(sheet!==n)return;const p=P[n];V.set([0,0,p.w,p.h].map((x,i)=>p.bx?p.bx[i]+(i<2?-150:150):x));if(sel||cx){const B=[];p.W.forEach(w=>{if(isOn(w))for(let i=0;i<w[2].length;i+=2)B.push([w[2][i],w[2][i+1]])});for(const l of p.lb)if(sel&&/^[LC]?\d+/.exec(l[0])?.[0]===sel)B.push([l[4][0],l[4][1]],[l[4][2],l[4][3]]);for(const q of p.cn)if(q[0]===cx)B.push([q[1][0],q[1][1]],[q[1][2],q[1][3]]);if(B.length){const X=B.map(q=>q[0]),Y=B.map(q=>q[1]),m=cx?1300:500;V.fit([Math.min(...X)-m,Math.min(...Y)-m,Math.max(...X)+m,Math.max(...Y)+m])}}info()}
+
+// ubicaciones
+function drawU(c,s){const l=LY[ul];c.lineCap='round';if(uk){const b=l.cn.filter(q=>q[0]===uk);if(b.length)b.forEach(q=>box(c,q[1],s,1));else if(l.cel[uk]){const[x,y]=l.cel[uk];box(c,[x-330,y-330,x+330,y+330],s,1)}}c.strokeStyle=css();c.lineWidth=Math.max(5,.7/s);c.stroke(pth(l))}
+let uk=null;
+function tapU(x,y,t){const l=LY[ul];let b=[t*1.4,null];for(const q of l.cn){const d=near(x,y,q[1]);if(d<b[0])b=[d,q[0]]}uk=b[1];U.full();infoU()}
+const infoU=()=>{const l=LY[ul];$('ui2').innerHTML=uk?card(uk,'ubi')+(l.cn.some(q=>q[0]===uk)?'':`<p class="wa">En esta vista se marca el cuadro ${E(D.CX[uk].a.join(', '))}, que es la dirección de la lista del manual.</p>`):`<h2>${E(l.t)}</h2><p>Toca una etiqueta para ver qué componente es, sus códigos y sus planos.</p>${chips([...new Set([...l.cn.map(q=>q[0]),...Object.keys(l.cel)])].sort(),'us')}`};
+async function ubi(a){let[i,k]=(a||'0').split('/');if(!LY){$('vo').innerHTML='<p>Cargando ubicaciones.</p>';LY=await load('ubic')}ul=+i;uk=k||null;$('vo').style.maxWidth='none';$('vo').innerHTML=`<div id="lay" style="padding-top:0"><section><div class="bar"><select id="us" aria-label="Vista">${LY.map((l,j)=>`<option value="${j}"${j===ul?' selected':''}>${E(l.t)} (p. ${l.p})</option>`).join('')}</select></div><div class="vw" style="height:min(78vh,1000px)"><canvas id="uc" tabindex="0" aria-label="Ubicación de conectores"></canvas><div class="zz"><button data-z="i" aria-label="Acercar">+</button><button data-z="o" aria-label="Alejar">−</button><button data-z="f" aria-label="Ver completo">▢</button></div></div></section><aside id="ui2" aria-live="polite"></aside></div>`;U=Viewer($('uc'),drawU,tapU);showU()}
+function showU(){const l=LY[ul];U.set([-100,-100,l.w+100,l.h+100]);if(uk){const q=l.cn.find(q=>q[0]===uk),b=q?q[1]:l.cel[uk]&&[l.cel[uk][0]-300,l.cel[uk][1]-300,l.cel[uk][0]+300,l.cel[uk][1]+300];if(b)U.fit([b[0]-1300,b[1]-1300,b[2]+1300,b[3]+1300])}infoU()}
+
+async function figs(){for(const b of document.querySelectorAll('#vo .fg:empty')){try{if(b.dataset.pn){PN=await load('pines');const f=PN.find(f=>f.p===+b.dataset.pn);b.innerHTML=svg(f)+'<span>Toca para ampliar</span>'}else{b.textContent='Cargando diagrama';FG=await load('figs');b.innerHTML=svg(FG[b.dataset.f])+'<span>Toca para ampliar</span>'}}catch(_){b.textContent='No se pudo descargar el diagrama'}}}
+function zoomF(f){zo=f;$('dl').showModal();Z??=Viewer($('dc'),(c,s)=>{if(!zo)return;c.lineCap='round';c.strokeStyle=css();c.lineWidth=Math.max(6,.8/s);c.stroke(pth(zo))});Z.set([-60,-60,zo.w+60,zo.h+60])}
+$('dx').onclick=()=>$('dl').close();$('di').onclick=()=>Z.zoom(1.5);$('do').onclick=()=>Z.zoom(.67);$('df').onclick=()=>Z.fit();
+
+// navegación con regreso
+const here=()=>({v:view,a:arg,y:scrollY,sheet,sel,cx,net,ul,uk});
+const lab=t=>t.v==='planos'?sname(t.sheet)+(t.sel?', circuito '+cnum(t.sel):t.cx?', '+t.cx:''):t.v==='cod'?(t.a||'la lista de códigos'):t.v==='ubi'?'ubicaciones'+(t.uk?', '+t.uk:''):TIT[t.v].toLowerCase();
+function show(v,a,y){view=v;arg=a;if(uk&&v!=='ubi')uk=null;for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.v===v);$('lay').hidden=v!=='planos';$('vo').hidden=v==='planos';$('vo').style.maxWidth='';$('bk').hidden=!trail.length;if(trail.length)$('bk').textContent='‹ Volver a '+lab(trail.at(-1));
+ if(v==='planos'){$('vo').innerHTML='';goSheet(sheet)}else if(v==='ubi')ubi(a);else{$('vo').innerHTML=v==='cod'?(a?ficha(a):cods()):v==='acc'?acc(a):v==='cx1'?card(a)+'<p class="wa">El manual no lo dibuja en las vistas de ubicación.</p>':v==='fus'?fus(a):pin(+a||727);figs()}
+ if(y!==undefined)scrollTo(0,y);else{const h=$('mhi');if(h)h.scrollIntoView({block:'center'});else if(a||trail.length)$('bk').scrollIntoView({block:'start'})}}
+function go(g,a){trail.push(here());if(trail.length>40)trail.shift();$('res').hidden=true;
+ if(g==='cod')return show('cod',a);if(g==='pat'){F={q:a,s:'',a:''};return show('cod',null)}if(g==='mon'){MQ='';MS='';return show('acc',a)}if(g==='fus')return show('fus',a);if(g==='pin')return show('pin',a);
+ if(g==='ubi')return show('ubi',a);if(g==='cx'){const c=D.CX[a];if(c.l.length)return show('ubi',c.l[0]+'/'+a);if(c.s.length){sheet=c.s[0];sel=null;net=-1;cx=a;return show('planos')}return show('cx1',a)}
+ if(g==='pl'||g==='ci'){const[n,k]=a.split('/');sheet=+n;net=-1;if(g==='pl'){cx=k;sel=null}else{sel=k;cx=null}return show('planos')}}
+TIT.cx1='conector';
+const back=()=>{const t=trail.pop();if(!t)return;({sheet,sel,cx,net}=t);show(t.v,t.v==='ubi'?t.ul+(t.uk?'/'+t.uk:''):t.a,t.y)};
+$('bk').onclick=back;$('nav').onclick=e=>{const b=e.target.closest('button');if(b){trail=[];show(b.dataset.v,null)}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.g==='cs'){cx=d.a;sel=null;net=-1;goSheet(sheet);if(innerWidth<=1000)$('vw').scrollIntoView({block:'start'})}
+ else if(d.g==='us'){uk=d.a;showU();if(innerWidth<=1000)$('uc').scrollIntoView({block:'start'})}
+ else if(d.g==='ci'){const[n,k]=d.a.split('/');sel=k;cx=null;net=-1;goSheet(+n);if(innerWidth<=1000)$('vw').scrollIntoView({block:'start'})}
+ else if(d.g)go(d.g,d.a);else if(d.j)$(d.j).scrollIntoView({block:'start'});
+ else if(d.f&&FG)zoomF(FG[d.f]);else if(d.pn&&PN)zoomF(PN.find(f=>f.p===+d.pn));else if(d.z)d.z==='f'?U.fit():U.zoom(d.z==='i'?1.5:.67)});
+$('ui').addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='fq'){F.q=v;$('fl').innerHTML=list()}if(i==='fs'){F.s=v;$('fl').innerHTML=list()}if(i==='fa'){F.a=v;$('fl').innerHTML=list()}if(i==='mq'){MQ=v;$('ml').innerHTML=mlist(arg)}if(i==='ms'){MS=v;$('ml').innerHTML=mlist(arg)}});
+$('ui').addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='sh'){goSheet(+v)}if(i==='us'){ul=+v;arg=v;uk=null;showU()}if(i==='pp')show('pin',+v,scrollY);if(i==='cs'&&v){sel=v;cx=null;net=-1;goSheet(sheet)}});
+$('tk').onclick=e=>{const u=e.target.closest('button')?.dataset.u;if(u)location.href=u};
+$('zi').onclick=()=>V.zoom(1.5);$('zo').onclick=()=>V.zoom(.67);$('zf').onclick=()=>V.fit();
+const big=o=>{$('vw').classList.toggle('big',o);$('zb').setAttribute('aria-pressed',o);document.body.style.overflow=o?'hidden':''};$('zb').onclick=()=>big(!$('vw').classList.contains('big'));
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('res').hidden=true;big(false)}});
+$('tc').onclick=()=>{colors=!colors;$('tc').setAttribute('aria-pressed',colors);V.full()};
+const step=d=>{const o=D.PL.map(p=>p[0]),i=o.indexOf(sheet);goSheet(o[(i+d+o.length)%o.length])};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+const rt=new MutationObserver(()=>{V?.full();U?.full()});rt.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// buscador
+$('q').oninput=()=>{const v=norm($('q').value.trim()),w=v.split(/\s+/);if(!D||!v){$('res').hidden=true;return}const all=s=>{s=norm(s);return w.every(k=>s.includes(k))},O=[];
+ const add=(p,g,a,b,t,k)=>O.push([p,`<button data-g="${g}" data-a="${E(a)}"><div><b>${E(b)}</b> ${E(t)}</div><span>${k}</span></button>`]);
+ for(const r of D.R)if(all(r.c+' '+r.t))add(norm(r.c)===v?0:norm(r.c).startsWith(v)?1:4,'cod',r.c,r.c,r.t,'Falla');
+ for(const x of D.X)if(all(x[0]+' '+x[1]))add(5,'pat',x[0],x[0],x[1],'Falla');
+ for(const k in D.CX)if(all(k+' '+D.CX[k].e.join(' ')))add(norm(k)===v?0:norm(k).startsWith(v)?2:4.5,'cx',k,k,D.CX[k].e[0]||'','Conector');
+ for(const m of D.MO)if(all(m[1]+' '+m[2]+' '+m[3]))add(m[1]===v?0:5,'mon',m[1],m[1],m[2],'Monitoreo');
+ const c=v.replace(/^circuito\s*/,'');if(/^\d+$/.test(c))for(const k in D.IX)if(cnum(k)===c||(c.length>1&&cnum(k).startsWith(c)))add(cnum(k)===c?.5:3,'ci1',k,cnum(k),cn(D.IX[k].c)+(cnum(k)!==k?', '+sname(Object.keys(D.IX[k].s)[0]).toLowerCase():''),'Circuito');
+ for(const g of D.FT)for(const f of g[1])if(all('fusible '+f[0]+' '+f[2]))add(6,'fus',g[0]+'-'+2*(f[0]-base[g[0]]),'Fusible '+f[0],f[2],g[0]);
+ O.sort((a,b)=>a[0]-b[0]);$('res').innerHTML=O.length?O.slice(0,40).map(o=>o[1]).join(''):'<p>Sin resultados. Prueba con el código, el nombre del conector o una palabra como freno.</p>';$('res').hidden=false};
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.g==='ci1'){e.stopPropagation();const k=b.dataset.a;$('res').hidden=true;go('ci',Object.keys(D.IX[k].s)[0]+'/'+k)}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
+
+function init(){for(const r of D.R)RC[r.c]=r;for(const m of D.MO)MCO[m[1]]??=m;for(const x of D.X)XC[x[0]]=x;for(const r of D.R)for(const f of r.fu){const n=fnum(...f);(FN[n]??=[]);if(!FN[n].includes(r.c))FN[n].push(r.c)}
+ const N=Object.keys(D.CX).filter(k=>k.length>1&&!/^\d+$/.test(k)&&!['ABS','ASR','ACC','BR','ER'].includes(k)).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ rx=new RegExp(`\\[([\\w@*]{4,8})\\]|(?<!\\d)(\\d{5})(?!\\d)|\\b(BT[1-4]) ?\\((\\d+)\\)|(?<![\\w\\[@.])(${N.join('|')})(?![\\w\\]])`,'g');
+ LYT=['Chasis y luces delanteras','Chasis trasero','Cabina, consola y tablero','Cabina, relés y controladores','Techo y puertas','Transmisión','Motor'];
+ $('sh').innerHTML=D.PL.map(p=>`<option value="${p[0]}">${E(p[1])} (p. ${p[0]})</option>`).join('');V=Viewer($('cv'),drawSheet,tapSheet)}
+async function boot(k){key=k||null;D=await get('datos',1);init();$('load').hidden=true;$('ui').hidden=false;if(k){try{localStorage.setItem('llave930e',k)}catch(_){}$('fg').hidden=false;$('tk').hidden=false}
+ const h=location.hash.slice(1),m=/^lamina-(\d+)$/.exec(h),c=/^codigo-(.+)$/.exec(h),t={codigos:'cod',acceso:'acc',ubicaciones:'ubi',fusibles:'fus',pines:'pin'}[h];if(m&&D.PL.some(p=>p[0]===+m[1]))sheet=+m[1];show(c?'cod':t||'planos',c?decodeURIComponent(c[1]):null,0)}
+const ask=m=>{$('lt').textContent='Abre los circuitos';$('lp').textContent=m||'Entra con el enlace que incluye la llave, o pégala aquí. Se recordará en este navegador.';$('kf').hidden=false};
+$('kf').onsubmit=async e=>{e.preventDefault();const k=/[0-9a-f]{32}/i.exec($('key').value);if(!k)return ask('La llave tiene 32 letras y números. Revisa que esté completa.');try{await boot(k[0].toLowerCase())}catch(x){ask(x.message==='red'?'No se pudieron descargar los datos. Revisa la conexión e intenta otra vez.':'Esa llave no abre los circuitos. Cópiala de nuevo.')}};
+$('fg').onclick=()=>{try{localStorage.removeItem('llave930e')}catch(_){}location.href=location.pathname};
+(async()=>{let k=/^#k-([0-9a-f]{32})$/.exec(location.hash)?.[1];if(k)history.replaceState(null,'',location.pathname);else try{k=localStorage.getItem('llave930e')}catch(_){}
+ try{await boot(null)}catch(_){if(D)throw _;if(!k)return ask();try{await boot(k)}catch(x){ask(x.message==='red'?'No se pudieron descargar los datos. Revisa la conexión y recarga.':undefined)}}})();
+}
+</script></body></html>
