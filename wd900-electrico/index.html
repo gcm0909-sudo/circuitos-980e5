@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Circuitos eléctricos WD900-3</title>
+<meta name="claude:search" content="Visor interactivo de los circuitos eléctricos del Komatsu WD900-3. Trae el plano con seguimiento de cables por color y número, diagnóstico guiado por preguntas con mediciones, causas y remedios, códigos de falla, valores estándar, ubicación de conectores, fusibles y pines. Todo está enlazado y tiene buscador.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171a);--ink:light-dark(#16191c,#eceff1);--soft:light-dark(#f1f2f0,#1f2428);--mut:light-dark(#555c61,#a9b2b8);--ln:light-dark(#c9cdca,#3a4247);--yel:#f7b500;--foc:light-dark(#1769d2,#4d9dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}button,select,input{font:600 16px Barlow,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ln);border-radius:6px;min-height:44px;padding:6px 14px}button{cursor:pointer}select{max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}:focus-visible{outline:3px solid var(--foc);outline-offset:2px}[hidden]{display:none!important}
+.w{max-width:1500px;margin:auto;padding-inline:16px}ul,ol{padding-inline-start:22px}li{padding-block:2px}h2{font-size:26px;line-height:1.12}h3{font-size:18px;line-height:1.25}.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--yel);color:#16191c}header .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-block:12px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.05;font-weight:700}h1 span{font-weight:500}.find{position:relative;flex:1 1 300px;max-width:560px}.find input{width:100%;background:#fff;color:#16191c;border-color:#16191c;font-weight:500}
+#tk{display:flex;flex-wrap:wrap;gap:6px}#tk button{background:transparent;color:#16191c;border-color:#16191c}#tk button[aria-pressed=true]{background:#16191c;color:#fff}@media(max-width:600px){#tk{gap:5px}#tk button{padding:4px 8px;font-size:15px;white-space:nowrap}}
+#res{position:absolute;z-index:9;inset-inline:0;top:48px;max-height:62vh;overflow:auto;background:var(--bg);color:var(--ink);border:1.5px solid var(--ln);border-radius:6px}#res button{display:flex;gap:12px;justify-content:space-between;width:100%;text-align:start;border:0;border-bottom:1px solid var(--ln);border-radius:0;font-weight:500;line-height:1.3;align-items:center}#res span{color:var(--mut);font-size:14px;flex:none;max-width:40%}#res p{padding:12px 14px;color:var(--mut)}
+#nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1.5px solid var(--ln);padding-top:6px}#nav button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;padding-inline:12px}#nav button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--yel)}#bk{margin-top:10px}
+</style>
+<header><div class="w"><h1>Circuitos eléctricos <span>WD900-3</span></h1><div id="tk" role="group" aria-label="Equipo" hidden><button data-u="../930e/#lamina-1">930E-4SE</button><button data-u="../930e/#at-lamina-1">930E-4AT</button><button data-u="../930e/#980-lamina-8">980E-5</button><button data-u="../hd785-electrico/">HD785-7</button><button aria-pressed="true">WD900-3</button></div><div class="find"><input id="q" type="search" autocomplete="off" placeholder="Buscar 12, T-8, L05, precalentamiento" aria-label="Buscar código, falla, conector o circuito"><div id="res" hidden></div></div></div></header>
+<main class="w">
+<div id="load" style="padding-block:40px"><h2 id="lt">Cargando los circuitos</h2><p id="lp">Un momento.</p><form id="kf" hidden style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding-top:14px"><label for="key" style="flex:1 1 220px">Llave del plano<input id="key" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" style="width:100%;font-weight:500"></label><button>Abrir</button></form></div>
+<div id="ui" hidden>
+<div id="nav" role="group" aria-label="Sección"><button data-v="planos">Planos</button><button data-v="dia">Fallas</button><button data-v="med">Mediciones</button><button data-v="mon">Monitor</button><button data-v="ubi">Ubicaciones</button><button data-v="fus">Fusibles</button><button data-v="pin">Pines</button><button data-v="fun">Cómo funciona</button></div>
+<button id="bk" hidden></button>
+<style>
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding-block:12px 30px}.bar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}.bar select{flex:1 1 220px}.bar button{padding-inline:12px}
+.vw{position:relative;height:min(72vh,860px);border:1.5px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--bg);scroll-margin-top:8px}.vw canvas{display:block;width:100%;height:100%;touch-action:none}.vw .zz{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}.zz button{width:46px;padding:0;font-size:20px}
+.vw.big{position:fixed;inset:0;z-index:20;height:auto;border-radius:0;border:0}aside{max-height:80vh;overflow:auto}aside h2{margin-bottom:4px}
+.sw{display:inline-block;width:46px;height:14px;border-radius:7px;border:1.5px solid var(--mut);vertical-align:-1px;margin-inline-end:8px}.ch{display:flex;flex-wrap:wrap;gap:6px;padding-block:6px 12px}.ch button{min-height:40px;padding:4px 12px;text-align:start}
+@media(max-width:1000px){.lay{grid-template-columns:minmax(0,1fr)}.vw{height:58vh}aside{max-height:none}}
+</style>
+<div id="lay" class="lay"><section><div class="bar"><select id="sh" aria-label="Lámina"></select><button id="pv" aria-label="Lámina anterior">‹</button><button id="nx" aria-label="Lámina siguiente">›</button><button id="tc" aria-pressed="true">Colores</button></div>
+<div class="vw" id="vw"><canvas id="cv" tabindex="0" aria-label="Plano. Toca un cable o conector para seguirlo"></canvas><div class="zz"><button id="zb" aria-label="Pantalla completa">⛶</button><button id="zi" aria-label="Acercar">+</button><button id="zo" aria-label="Alejar">−</button><button id="zf" aria-label="Ver completo">▢</button></div></div></section><aside id="inf" aria-live="polite"></aside></div>
+<style>
+#vo{padding-block:16px 40px;max-width:980px}#vo h2{margin-bottom:8px}#vo h3{margin:22px 0 6px}.lk{display:inline;min-height:0;padding:0;border:0;border-radius:4px;background:none;color:var(--foc);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:start}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:11px 0;font-weight:500;line-height:1.35}.it b{font-size:17px}.it small{display:block;color:var(--mut);font-size:14px}
+.go{background:#fff2c4;color:#16191c;border-radius:6px;padding:12px 14px;font-size:17px;margin-block:10px}.go .lk{color:#0b4fa8}.wa{border:1.5px solid var(--yel);border-radius:6px;padding:10px 14px;margin-block:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:start;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--ln)}.v{font-weight:700}.hi{background:#fff2c4;color:#16191c}.hi .mut,.hi .lk{color:#16191c}
+.fg{display:block;width:100%;border:1.5px solid var(--ln);border-radius:8px;padding:8px;background:var(--bg);margin-block:8px;height:auto}.fg img{display:block;margin:auto;max-width:100%;height:auto;max-height:70vh}.fg span{display:block;font-size:14px;font-weight:500;color:var(--mut)}
+.pa{border:2px solid var(--ink);border-radius:10px;padding:16px;margin-block:12px}.pa .q{font-size:21px;font-weight:600;line-height:1.25;margin-bottom:10px}.pa ul{margin-bottom:14px}.sn{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sn button{min-height:54px;font-size:19px}.sn button:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tr{list-style:none;padding:0}.tr li{border-bottom:1px solid var(--ln);padding:0}.tr button{width:100%;display:flex;gap:12px;justify-content:space-between;text-align:start;border:0;border-radius:0;padding:9px 0;font-weight:500;line-height:1.35}.tr b{flex:none}
+.re{background:var(--yel);color:#16191c;border-radius:10px;padding:16px;margin-block:12px}.re p{font-size:20px;font-weight:600;line-height:1.3}.re .lk{color:#16191c}.re div{padding-top:8px;font-size:17px}
+details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding-block:12px;font-weight:600;font-size:17px;line-height:1.3}details>div{padding-bottom:16px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;padding-block:8px}.fl input{flex:1 1 220px}.fl select{flex:1 1 180px}
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--bg);color:var(--ink)}dialog .vw{height:100%;border:0;border-radius:0}#dx{position:absolute;right:10px;top:10px;z-index:2}
+@media(max-width:600px){h2{font-size:23px}td{padding-right:8px}.pa{padding:14px}.pa .q{font-size:19px}}
+</style>
+<div id="vo" hidden></div>
+<p class="mut" style="font-size:14px;padding-block:10px 30px;border-top:1px solid var(--ln)">Fuente: Manual de taller WD900-3 GSBM036901, series 50001 en adelante. Antes de intervenir, compara el valor con la página indicada. <button id="fgk" class="lk" hidden>Olvidar la llave en este equipo</button></p>
+</div></main>
+<dialog id="dl" aria-label="Diagrama ampliado"><button id="dx">Cerrar</button><div class="vw"><canvas id="dc" tabindex="0" aria-label="Diagrama ampliado"></canvas><div class="zz"><button id="di" aria-label="Acercar">+</button><button id="do" aria-label="Alejar">−</button><button id="df" aria-label="Ver completo">▢</button></div></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const CN={B:'negro',Br:'café',G:'verde',Gr:'gris',L:'azul',Lg:'verde claro',O:'naranja',P:'rosado',R:'rojo',Sb:'celeste',V:'violeta',W:'blanco',Y:'amarillo'};
+const CC={B:'#111',Br:'#8a5a2b',G:'#0f9a3c',Gr:'#8b9094',L:'#1f5fe0',Lg:'#7ad13c',O:'#f07a13',P:'#f58ab8',R:'#e0201b',Sb:'#4cc3ee',V:'#8a3fd1',W:'#fff',Y:'#f3cf00'};
+const ca=c=>c?(c.match(/Br|Gr|Lg|Sb|[BGLOPRVWY]/g)||[]):[];
+const cn=c=>{const a=ca(c);return a.length?CN[a[0]]+(a[1]?' con franja '+({blanco:'blanca',negro:'negra',rojo:'roja',amarillo:'amarilla',rosado:'rosada'}[CN[a[1]]]||CN[a[1]]):''):'color no indicado'};
+const sw=c=>{const a=ca(c);return a.length?`<span class="sw" style="background:${a[1]?`linear-gradient(${CC[a[0]]} 34%,${CC[a[1]]} 34% 66%,${CC[a[0]]} 66%)`:CC[a[0]]}"></span>`:''};
+const css=()=>getComputedStyle(document.body).color,dark=()=>getComputedStyle(document.body).backgroundColor!=='rgb(255, 255, 255)';
+let D,key=null,view='planos',arg=null,sheet=669,sel=-1,cx=null,colors=true,trail=[],P={},RC={},RS={},rx,ruta={};
+const MO={T:'Controlador de transmisión',M:'Monitor principal',K:'Monitor de mantenimiento',E:'Sistema eléctrico',J:'Palanca de dirección (joystick)'};
+const TIT={planos:'Planos',dia:'Fallas',med:'Mediciones',mon:'Monitor',ubi:'Ubicaciones',fus:'Fusibles',pin:'Pines',fun:'Cómo funciona'};
+const ACC={E00:'La operación normal es posible en modo manual. Con falla de la palanca oscilante, opera con el volante.',CALL:'Detén el traslado de inmediato, pon la llave en OFF y llama a servicio.'};
+
+// visor de trazos con zoom
+function Viewer(cv,draw,tap){
+ const c=cv.getContext('2d'),v={x:0,y:0,s:1,mx:1.2},pt=new Map;let W=0,H=0,box=[0,0,100,100],mv=0,g=null,tm=0,snap=document.createElement('canvas'),sv=null,raf=0,dp=1;
+ const mn=()=>Math.min(W/(box[2]-box[0]),H/(box[3]-box[1]));
+ const full=()=>{if(!W)return;c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);c.setTransform(dp*v.s,0,0,dp*v.s,dp*v.x,dp*v.y);draw(c,v.s,v);snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0);sv={...v}};
+ const quick=()=>{clearTimeout(tm);tm=setTimeout(full,110);if(raf||!sv)return;raf=requestAnimationFrame(()=>{raf=0;if(!sv)return;const k=v.s/sv.s;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(snap,(v.x-sv.x*k)*dp,(v.y-sv.y*k)*dp,cv.width*k,cv.height*k)})};
+ const clamp=()=>{const m=60;v.x=Math.min(W-m-box[0]*v.s,Math.max(m-box[2]*v.s,v.x));v.y=Math.min(H-m-box[1]*v.s,Math.max(m-box[3]*v.s,v.y))};
+ const zoom=(k,x=W/2,y=H/2)=>{const s=Math.min(v.mx,Math.max(mn()*.8,v.s*k));k=s/v.s;v.x=x-(x-v.x)*k;v.y=y-(y-v.y)*k;v.s=s;clamp();quick()};
+ const fit=b=>{b=b||box;const s=Math.min(v.mx*.3,Math.max(mn()*.8,Math.min(W/(b[2]-b[0]),H/(b[3]-b[1]))*.96));v.s=s;v.x=W/2-(b[0]+b[2])/2*s;v.y=H/2-(b[1]+b[3])/2*s;full()};
+ const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return false;const n=!W;const ox=W,oy=H;W=r.width;H=r.height;dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;if(n)fit();else{v.x+=(W-ox)/2;v.y+=(H-oy)/2;full()}return true};
+ const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}pt.set(e.pointerId,xy(e));mv=pt.size===1?0:99;g=null});
+ cv.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;const a=pt.get(e.pointerId),b=xy(e);if(pt.size===1){mv+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(mv>6){v.x+=b[0]-a[0];v.y+=b[1]-a[1];clamp();quick()}pt.set(e.pointerId,b)}else{pt.set(e.pointerId,b);const[p,q]=[...pt.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]),m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if(g){v.x+=m[0]-g[1][0];v.y+=m[1]-g[1][1];zoom(d/g[0],m[0],m[1])}g=[d,m]}});
+ const up=e=>{if(!pt.delete(e.pointerId))return;g=null;if(e.type==='pointerup'&&!pt.size&&mv<=6&&tap){const[x,y]=xy(e);tap((x-v.x)/v.s,(y-v.y)/v.s,14/v.s)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),...xy(e))},{passive:false});
+ cv.addEventListener('keydown',e=>{const k={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(k){v.x+=k[0];v.y+=k[1];clamp();quick();e.preventDefault()}else if(e.key==='+')zoom(1.4);else if(e.key==='-')zoom(.7)});
+ const ro=new ResizeObserver(size);ro.observe(cv);
+ return{full,fit,zoom,size,set(b,m){v.mx=m||1.2;box=b;size();if(W)fit()}}}
+
+
+const pth=o=>o._p||(o._p=new Path2D(o.bg));
+const near=(x,y,b)=>Math.hypot(Math.max(b[0]-x,0,x-b[2]),Math.max(b[1]-y,0,y-b[3]));
+function seg(x,y,a){let m=1e9;for(let i=0;i<a.length;i+=4){const dx=a[i+2]-a[i],dy=a[i+3]-a[i+1],l=dx*dx+dy*dy;let t=l?((x-a[i])*dx+(y-a[i+1])*dy)/l:0;t=t<0?0:t>1?1:t;const d=Math.hypot(x-a[i]-t*dx,y-a[i+1]-t*dy);if(d<m)m=d}return m}
+const lines=(c,a)=>{c.beginPath();for(let i=0;i<a.length;i+=4){c.moveTo(a[i],a[i+1]);c.lineTo(a[i+2],a[i+3])}c.stroke()};
+const wcol=(k,d)=>k==='B'?(d?'#e9edef':'#111'):k==='W'?(d?'#fff':'#aab0b4'):CC[k];
+const box=(c,b,s,f)=>{const p=8;c.fillStyle='#f7b50066';c.strokeStyle='#e07b00';c.lineWidth=Math.max(6,2.5/s);c.beginPath();c.rect(b[0]-p,b[1]-p,b[2]-b[0]+2*p,b[3]-b[1]+2*p);if(f)c.fill();c.stroke()};
+function drawSheet(c,s){const p=P[sheet];if(!p)return;const d=dark();c.lineCap=c.lineJoin='round';
+ if(sel>=0)for(const w of p.W)if(w[0]===sel){c.strokeStyle='#f7b500aa';c.lineWidth=Math.max(26,9/s);lines(c,w[2])}
+ if(cx)for(const q of p.cn)if(q[0]===cx)box(c,q[1],s,1);
+ c.strokeStyle=css();c.lineWidth=Math.max(3,.55/s);c.globalAlpha=sel>=0||cx?.75:1;c.stroke(pth(p));c.globalAlpha=1;
+ c.fillStyle=css();for(const q of p.d){c.beginPath();c.arc(q[0],q[1],q[2],0,7);c.fill()}
+ for(const w of p.W){const on=w[0]===sel,a=ca(w[1]||D.NE[w[0]]?.c[0]);const lw=on?Math.max(12,3.4/s):Math.max(7,1.5/s);c.strokeStyle=(colors||on)&&a.length?wcol(a[0],d):css();c.lineWidth=colors||on?lw:Math.max(3,.55/s);lines(c,w[2]);if((colors||on)&&a[1]){c.strokeStyle=wcol(a[1],d);c.lineWidth=lw*.34;lines(c,w[2])}}
+ if(sel>=0)for(const l of p.lb)if(l[0]===sel)box(c,l[1],s)}
+function tapSheet(x,y,t){const p=P[sheet];let b=[t*1.3,null];const k=(d,f)=>{if(d<b[0])b=[d,f]};
+ for(const q of p.cn)k(near(x,y,q[1]),()=>{cx=q[0];sel=-1});for(const l of p.lb)k(near(x,y,l[1]),()=>{sel=l[0];cx=null});
+ for(const w of p.W)k(seg(x,y,w[2])+t*.15,()=>{sel=w[0];cx=null});if(b[1])b[1]();else{sel=-1;cx=null}info();V.full()}
+let V,U,Z,ul=0,uk=null,uim=null,zo=null;
+
+async function bytes(r,say){const rd=r.body.getReader(),c=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);n+=value.length;if(say)$('lp').textContent=(n/1e6).toFixed(1).replace('.',',')+' MB recibidos'}return new Uint8Array(await new Blob(c).arrayBuffer())}
+async function raw(f,ext,say){const r=await fetch(key?f+'.enc':f+ext);if(!r.ok)throw Error('red');const b=await bytes(r,say);if(!key)return b;const k=await crypto.subtle.importKey('raw',new Uint8Array(key.match(/../g).map(h=>parseInt(h,16))),'AES-GCM',false,['decrypt']),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
+const once={},memo=(k,f)=>once[k]??=f().catch(e=>{delete once[k];throw e});
+const load=(f,say)=>memo(f,async()=>JSON.parse(new TextDecoder().decode(await raw(f,'.json',say))));
+const pic=n=>memo('i'+n,async()=>{const u=URL.createObjectURL(new Blob([await raw('f/'+n,'.webp')],{type:'image/webp'})),i=new Image;i.src=u;await i.decode();return i});
+
+// enlaces en el texto
+const A=(v,a,t)=>`<button class="lk" data-g="${v}" data-a="${E(a)}">${E(t)}</button>`;
+function lk(s){let o='',i=0;s=String(s??'');for(const m of s.matchAll(rx)){let r=null;const t=m[0];
+ if(m[1])r=RC[m[1]]?A('cod',m[1],t):null;else if(m[2]){const k=m[2]+'-'+m[3];r=RS[k]?A('dia',k,t):null}else if(m[4])r=A('fus',m[4]+'-'+m[5],t);else if(m[6])r=A('cx',m[6]==='C05'&&/[(]?hembra|C5/.test(s)?'C5':m[6],t);
+ if(r){o+=E(s.slice(i,m.index))+r;i=m.index+t.length}}return o+E(s.slice(i))}
+const chips=(a,v,f=x=>x)=>`<div class="ch">${a.map(x=>`<button data-g="${v}" data-a="${E(x)}">${E(f(x))}</button>`).join('')}</div>`;
+const fig=(f,t)=>`<button class="fg" data-im="${f[0]}" data-w="${f[1]}" data-h="${f[2]}" aria-label="Ampliar ${E(t||'diagrama')}"><img alt="${E(t||'Diagrama')}" width="${f[1]}" height="${f[2]}"><span>${E(t||'Diagrama')}, página ${f[3]}. Toca para ampliar</span></button>`;
+const cx1=k=>D.CX[k]?.e[0]||'';
+
+// diagnóstico
+let F={q:'',s:''};
+const lista=()=>{const w=norm(F.q).split(/\s+/).filter(Boolean),ok=t=>w.every(k=>norm(t).includes(k));let o='';
+ const C=D.C.filter(c=>(!F.s||c.s===F.s)&&ok(c.c+' '+c.t+' codigo'));if(C.length)o+=`<h3>Códigos de falla en pantalla</h3>`+C.map(c=>`<button class="it" data-g="cod" data-a="${c.c}"><b>${c.c}</b><span>${E(c.t)}<small>${c.a==='CALL'?'CALL, detener el equipo':c.a||'Sin código de acción'}</small></span></button>`).join('');
+ const Y=D.SY.filter(y=>(!F.s||y[0]===F.s)&&ok(y[1]));if(Y.length)o+=`<h3>Por síntoma</h3><table>${Y.map(y=>`<tr><td>${E(y[1])}</td><td>${[...y[2].map(c=>A('cod',c,'Código '+c)),...y[3].map(c=>RS[c]?A('dia',c,c):E(c))].join(', ')}</td></tr>`).join('')}</table>`;
+ for(const m in MO){if(F.s&&F.s!==m)continue;const S=D.S.filter(s=>s.id[0]===m&&ok(s.id+' '+s.t+' '+s.sub.map(x=>x.t).join(' ')));if(S.length)o+=`<h3>${MO[m]} (modo ${m})</h3>`+S.map(s=>`<button class="it" data-g="dia" data-a="${s.id}"><b>${s.id}</b><span>${E(s.t)}</span></button>`).join('')}
+ return o||'<p>Sin resultados con ese texto.</p>'};
+const dia0=()=>`<h2>Fallas y diagnóstico</h2><div class="fl"><input id="fq" type="search" autocomplete="off" placeholder="Código o palabra" aria-label="Filtrar fallas" value="${E(F.q)}"><select id="fs" aria-label="Sistema"><option value="">Todos los sistemas</option>${Object.entries(MO).map(([k,v])=>`<option value="${k}"${F.s===k?' selected':''}>${v}</option>`).join('')}</select></div><details><summary>Antes de empezar</summary><div><table><tr><th>Revisar</th><th>Normal</th><th>Si no</th></tr>${D.PRE.map(r=>`<tr>${r.map(x=>`<td>${lk(x)}</td>`).join('')}</tr>`).join('')}</table>${fig(D.VB,'Tabla completa de comprobaciones')}<ul><li>Llave en OFF antes de conectar o desconectar.</li><li>Conecta de nuevo cada conector antes de pasar al paso siguiente.</li><li>Mueve el arnés mientras mides: si la lectura cambia, hay un mal contacto.</li><li>Para soldar en la máquina, desconecta todos los arneses de los controladores.</li></ul></div></details><div id="fl">${lista()}</div>`;
+const res=h=>h.x?`<div class="re"><p>${lk(h.x)}</p>${h.r&&h.r!=='—'?`<div><b>Remedio:</b> ${lk(h.r)}</div>`:''}</div>`:'';
+function paso(id,j,k){const root=RS[id].sub[j].r[k],T=ruta[id+j+k]??=[];let r=root,o='',i=0,li='';
+ for(const a of T){const n=D.N[r.n];li+=`<li><button data-p="${id}|${j}|${k}|${i}"><span>${E(n.q)}</span><b>${a==='si'?'Sí':'No'}</b></button></li>`;r=n[a]||{};i++}
+ if(li)o+=`<ol class="tr" aria-label="Respuestas">${li}</ol>`;
+ if(r.x)o+=res(r)+`<button data-p="${id}|${j}|${k}|0">Empezar de nuevo</button>`;
+ else if(r.n!==undefined){const n=D.N[r.n];o+=`<div class="pa"><p class="mut">Paso ${n.n||1}, página ${n.p}</p><p class="q">${lk(n.q)}</p>${n.c.length?`<ul>${n.c.map(x=>`<li>${lk(x)}</li>`).join('')}</ul>`:''}${n.ojo?`<p class="wa">${lk(n.ojo)}</p>`:''}<div class="sn"><button data-r="${id}|${j}|${k}|si">Sí</button><button data-r="${id}|${j}|${k}|no">No</button></div></div>`}
+ else o+=`<p class="wa">El manual no indica una causa para esta respuesta. Repite la medición o revisa el diagrama.</p><button data-p="${id}|${j}|${k}|0">Empezar de nuevo</button>`;
+ return o}
+function todo(r){const S=[],v=new Set;(function f(r){if(!r||r.n===undefined||v.has(r.n))return;v.add(r.n);S.push(D.N[r.n]);f(D.N[r.n].si);f(D.N[r.n].no)})(r);const d=h=>!h?'sin causa indicada':h.x?lk(h.x)+(h.r&&h.r!=='—'?` <b>${E(h.r)}</b>`:''):'sigue en paso '+(D.N[h.n].n||'?');
+ return S.map(n=>`<h3>${n.n||1}. ${lk(n.q)}</h3><p class="mut">${n.c.map(lk).join(' ')}</p><table><tr><td class="v">Sí</td><td>${d(n.si)}</td></tr><tr><td class="v">No</td><td>${d(n.no)}</td></tr></table>`).join('')}
+function sec(id){const s=RS[id];if(!s)return dia0();const c=D.C.filter(c=>c.r===id);let o=`<h2>${id}</h2><p style="font-size:19px;font-weight:600;line-height:1.3">${E(s.t)}</p><p class="mut">${MO[id[0]]}, manual página ${s.pg[0]}</p>`;
+ if(c.length)o+=chips(c.map(x=>x.c),'cod',x=>'Ver código '+x);
+ if(id==='E-1')o+=`<p class="wa">En el caso b) el manual nombra R06 al conector de 8 pines del motor de parada. En el plano es ${A('cx','E03 (parada)','E03')}.</p>`;
+ if(s.nt.length)o+=s.sub.length?`<details><summary>Precauciones</summary><div><ul>${s.nt.map(n=>`<li>${lk(n)}</li>`).join('')}</ul></div></details>`:s.nt.map(n=>`<p class="go">${lk(n)}</p>`).join('');
+ s.sub.forEach((b,j)=>{const w=b.r.map((r,k)=>`<div id="ps-${j}-${k}">${r.x?res(r):paso(id,j,k)}</div>${r.x?'':`<details><summary>Ver todos los pasos</summary><div>${todo(r)}</div></details>`}`).join('');o+=s.sub.length>1?`<details${j===0?' open':''}><summary>${E(b.t)}</summary><div>${w}</div></details>`:(b.t?`<h3>${E(b.t)}</h3>`:'')+w});
+ if(s.fg.length)o+=`<h3>Circuito de esta falla</h3>`+s.fg.map(f=>fig(f,f[4])).join('');
+ const K=[...new Set((JSON.stringify(s.sub.map(b=>b.r.map(r=>{const S=[],v=new Set;(function f(r){if(!r)return;if(r.x)S.push(r.x);else if(r.n!==undefined&&!v.has(r.n)){v.add(r.n);const n=D.N[r.n];S.push(n.q,...n.c);f(n.si);f(n.no)}})(r);return S})))).match(rx)||[])].filter(k=>D.CX[k]);if(K.length)o+=`<h3>Conectores que se miden</h3>`+chips(K.sort(),'cx',k=>k+(cx1(k)?', '+cx1(k):''));return o}
+function cod(c){const r=RC[c];return`<h2>Código ${c}</h2><p style="font-size:19px;font-weight:600;line-height:1.3">${E(r.t)}</p><p class="mut">${MO[r.s]}, manual página ${r.p}</p>${ACC[r.a]?`<div class="go"><b>${r.a}</b> ${ACC[r.a]}</div>`:''}<div class="ch"><button data-g="dia" data-a="${r.r}" style="background:var(--ink);color:var(--bg)">Diagnosticar paso a paso (${r.r})</button></div><h3>Causas posibles</h3><ol>${r.x.map(x=>`<li>${lk(x)}</li>`).join('')}</ol><h3>Valores con el circuito sano</h3><ul>${r.n.map(x=>`<li>${lk(x)}</li>`).join('')}</ul><h3>Qué hace el controlador</h3><p>${E(r.k)}</p><h3>Qué se nota en la máquina</h3><p>${E(r.m)}</p>${/^6[123]$/.test(c)?'<p class="wa">El manual trae cambiadas de orden las filas de valores de los códigos 61, 62 y 63. Aquí están puestas según el componente que mide cada una.</p>':''}`}
+
+// mediciones
+let MQ='',MS='';
+const mlist=()=>{const w=norm(MQ).split(/\s+/).filter(Boolean),L=D.ST.filter(m=>(!MS||m.s===MS)&&w.every(k=>norm(m.c+' '+m.k+' '+m.m+' '+m.t).includes(k)));return`<p class="mut">${L.length} mediciones</p>`+L.map(m=>`<details><summary>${E(m.c)}<span class="mut" style="display:block;font-size:15px;font-weight:500">${[m.k&&m.k!=='—'&&E(m.k),E(m.m)].filter(Boolean).join(', ')}</span></summary><div>${m.k&&m.k!=='—'?`<p>Conector: ${lk(m.k)}</p>`:''}<ol>${m.d.filter(x=>x!=='—').map(x=>`<li>${E(x)}</li>`).join('')}</ol>${fig(m.j,'Valores normales')}</div></details>`).join('')};
+const med=()=>`<h2>Valores normales de componentes</h2><div class="fl"><input id="mq" type="search" autocomplete="off" placeholder="Componente o conector" aria-label="Filtrar mediciones" value="${E(MQ)}"><select id="ms" aria-label="Sistema"><option value="">Todos los sistemas</option>${[...new Set(D.ST.map(m=>m.s))].map(s=>`<option${MS===s?' selected':''}>${E(s)}</option>`).join('')}</select></div><div id="ml">${mlist()}</div>`;
+
+// monitor
+const tb=(H,R)=>`<table>${H?`<tr>${H.map(h=>`<th>${E(h)}</th>`).join('')}</tr>`:''}${R.map(r=>`<tr>${r.map((c,i)=>`<td${i?'':' class="v"'}>${lk(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+const mon=()=>`<h2>Monitor y códigos en pantalla</h2><h3>Ver las fallas guardadas</h3><ol><li>Para el motor y pon la llave en ON.</li><li>Mantén a la vez, por 5 segundos o más, el segundo interruptor de arriba del lado izquierdo (modo de operación) y el de la luz de trabajo delantera.</li><li>En el velocímetro aparece el código de falla y abajo las horas desde que ocurrió. CC con 0000 significa sin fallas.</li><li>Pulsa el interruptor de la luz de trabajo delantera para pasar al código siguiente.</li></ol><ul style="margin-top:8px"><li>El código que destella está activo ahora. El fijo ya no está presente.</li><li>Guarda hasta 9 fallas. Con la décima se borra la más antigua.</li><li>Las fallas que solo se detectan con el motor en marcha aparecen fijas, porque hay que pararlo para entrar.</li></ul>
+<h3>Borrar y salir</h3><ul><li>Borrar: mantén el interruptor de la luz de trabajo trasera por 2 segundos o más. Una falla activa no se borra.</li><li>Salir: repite la combinación de entrada por 5 segundos, o arranca el motor.</li></ul>
+<h3>Códigos de acción</h3>${tb(0,Object.entries(ACC))}
+<h3>Códigos de falla</h3>${tb(0,D.C.map(c=>[c.c,c.t])).replace(/<td class="v">(\d+)<\/td>/g,(m,c)=>`<td class="v">${A('cod',c,c)}</td>`)}
+<h3>Visor de dos dígitos del controlador de transmisión</h3><p>Al energizar muestra el número de parte del programa y luego la marcha que está entregando. Con falla alterna E- y el código, 2 segundos cada uno.</p>${tb(['Muestra','Significa'],[['0.1  0.2  0.3','Neutro en 1.ª, 2.ª o 3.ª'],['F.1  F.2  F.3','Avance en 1.ª, 2.ª o 3.ª'],['A.1  A.2','Retroceso en 1.ª o 2.ª'],['E.0','Neutro de seguridad o señal seleccionada anormal'],['E- 12','Falla activa, en este ejemplo el código 12']])}
+<h3>Interruptores del monitor principal</h3>${tb(['Interruptor','Luz encendida','Luz apagada'],[['Engrase automático','Engrase actuando. Destello lento: sin grasa. Destello rápido: falla del controlador','No instalado'],['Ralentí','Cerca de 850 rpm','Cerca de 650 rpm'],['Luz de trabajo delantera','Encendida','Apagada'],['Luz de trabajo trasera','Encendida','Apagada'],['Corte de transmisión','Función activada','Función desactivada'],['Manual','Modo manual','Cambio automático']])}
+<h3>Monitor de mantenimiento, cuándo avisa</h3>${tb(['Ítem','Avisa cuando','Aviso'],[['Nivel de agua y de aceite de motor','Bajo el nivel, motor parado y llave en ON','Destella y luz CHECK'],['Filtro de aceite de transmisión','Supera la presión diferencial','Destella, motor en marcha'],['Nivel de agua, presión de aceite de motor, presión de frenos','Bajo lo especificado, motor en marcha','Destella, luz CAUTION y zumbadora'],['Temperatura de agua','Sobre 102 °C','Zumbadora sobre 105 °C'],['Temperatura de aceite del convertidor','Sobre 120 °C','Zumbadora sobre 130 °C'],['Nivel de combustible','Bajo el nivel','Destella y luz CAUTION'],['Carga de baterías, filtro de aire','Carga anormal o filtro obstruido','Destella y luz CHECK']])}
+<h3>Interruptores rotatorios del velocímetro</h3><p>Están detrás del monitor, bajo tapas de goma. Corta la energía antes de moverlos con un destornillador plano.</p>${tb(['Neumático','SW1, modelo','SW2, corrección','SW3, tacómetro'],[['45/65-45-46PR','0','7','0']])}<p style="margin-top:8px">Corrección de SW2: 0 +14 %, 1 +12 %, 2 +10 %, 3 +8 %, 4 +6 %, 5 +4 %, 6 +2 %, 7 y 8 0 %, 9 −2 %, A −4 %, B −6 %, C −8 %, D −10 %, E −12 %, F −14 %. Para la prueba de red ${A('dia','M-23','M-23')} se usa SW3 en F.</p>`;
+
+const fus=a=>{const[b,n]=(a||'').split('-');return`<h2>Fusibles</h2>${fig(D.FI,'Cajas de fusibles I y II en el plano, de izquierda a derecha')}`+D.FT.map(g=>`<h3 id="fb${g[0]}">Caja ${g[0]}</h3><table><tr><th>N.º</th><th>A</th><th>Alimenta</th><th>Sale por</th></tr>${g[1].map(f=>`<tr${g[0]===b&&f[0]==n?' class="hi" id="mhi"':''}><td class="v">${f[0]}</td><td>${f[1]}</td><td>${E(f[2])}</td><td>${A('cx',f[3],f[3]+' pin '+f[4])}</td></tr>`).join('')}</table>`).join('')+`<h3>Fusibles de acción lenta</h3>${tb(0,[['120 A','Entre alternador y relé de batería, R08 y R09'],['80 A','Toma de energía opcional'],['50 A','24 V directo de batería, R06 y R07. El plano dice 50 A; los diagramas de funcionamiento y E-1 dicen 30 A. Confirma en la máquina.']])}<p class="wa">El diagnóstico E-6 llama fusible I (9) al del interruptor del freno de estacionamiento. En el plano ese interruptor sale del fusible I (8), por FS2 pin 7.</p>`};
+const TPG={X:340,SWP:341,M:343,S:344,MIC:346,AMP040:348,AMP070:349,L:350,KES1:351,KES:351,'08027':351};
+const pgp=c=>c.t==='SWP'&&+c.p>14?342:c.t==='S'&&+c.p>10?345:c.t==='MIC'&&+c.p>13?347:TPG[c.t];
+const pin=a=>{const p=D.PT.find(p=>p[0]===a)||D.PT[0];return`<h2>Pines y adaptadores T</h2><p>Macho y hembra se refieren a los pasadores. La tabla trae el número de parte del adaptador T para medir.</p><div class="fl"><select id="pp" aria-label="Tipo de conector">${D.PT.map(q=>`<option value="${q[0]}"${q[0]===p[0]?' selected':''}>${E(q[0]<365?'Tipo '+q[1]:q[1])} (p. ${q[0]})</option>`).join('')}</select></div>${fig(p[2],p[1])}`};
+const fun=()=>`<h2>Cómo funciona</h2>`+D.FN.map((f,i)=>`<details><summary>${E(f[0])}</summary><div>${f[1].map(q=>(q[2]?`<h3>${E(q[2])}</h3>`:'')+fig(q[0],f[0])+q[1].map(p=>p[0]==='h'?`<h3>${E(p[1])}</h3>`:`<p style="margin-top:8px">${lk(p[1])}</p>`).join('')).join('')}</div></details>`).join('')+`<h3>Diagramas por sistema</h3>`+D.SI.map(s=>`<details><summary>${E(s[0])}</summary><div>${fig(s[2],s[0])}</div></details>`).join('');
+
+// conectores
+const btn=(v,a,t)=>`<button data-g="${v}" data-a="${E(a)}">${t}</button>`;
+const sname=n=>D.PL.find(p=>p[0]===+n)?.[1]||n;
+function card(k,here){const c=D.CX[k];if(!c)return`<h2>${E(k)}</h2>`;const S=D.S.filter(s=>SK[s.id]?.has(k)).map(s=>s.id),m=D.ST.filter(m=>m.k.split(/[^A-Z0-9]+/).includes(k)),pg=pgp(c);
+ return`<h2>${E(k)}</h2><p style="font-size:17px">${c.e.map(E).join('<br>')||'Sin descripción en la lista del manual'}</p><p class="mut">${[c.t&&'Tipo '+E(c.t),c.p&&c.p+(c.p==='1'?' pin':' pines'),c.a.length&&'Cuadro '+c.a.join(', ')].filter(Boolean).join(', ')}</p>
+ ${c.u.length&&here!=='ubi'?`<h3>Dónde está</h3><div class="ch">${c.u.map(i=>btn('ubi',i+'/'+k,E(D.UB[i].t))).join('')}</div>`:''}
+ ${c.s?`<h3>En los planos</h3><div class="ch">${c.s.map(n=>btn('pl',n+'/'+k,E(sname(n)))).join('')}</div>`:''}
+ ${c.n?`<h3>Pines y circuitos</h3><table><tr><th>Pin</th><th>Cable</th><th>Función</th></tr>${c.n.map(p=>`<tr><td class="v">${E(p[0]||'–')}</td><td>${A('ci',p[3][0],p[1]||'seguir')}</td><td>${E(p[2])}<span class="mut" style="display:block">${[...new Set(p[3].flatMap(g=>D.NE[g].c))].slice(0,2).map(E).join(', ')}</span></td></tr>`).join('')}</table>`:''}
+ ${pg?`<h3>Forma y numeración</h3><div class="ch">${btn('pin',pg,'Conector tipo '+E(c.t))}</div>`:''}
+ ${m.length?`<h3>Valores normales</h3><div class="ch">${btn('med',k,m.length+(m.length>1?' mediciones':' medición'))}</div>`:''}
+ ${S.length?`<h3>Fallas que lo revisan</h3>${chips(S,'dia')}`:''}`}
+const SK={};
+function info(){const p=P[sheet];let o='';if(cx)o=card(cx,'pl');
+ else if(sel>=0){const z=D.NE[sel]||{c:[],p:[],s:[sheet]},f=z.p.map(q=>q[4]).filter(Boolean),t=[...new Set(z.p.map(q=>q[3]).filter(Boolean))];const cnt={};f.forEach(x=>cnt[x]=(cnt[x]||0)+1);const nm=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+ o=`<h2>${E(nm||(t[0]?'Cable '+t[0]:'Cable sin nombre'))}</h2>${z.c.length?z.c.map(c=>`<p>${sw(c)}${E(cn(c))} (${E(c)})</p>`).join(''):'<p>El plano no indica color en este tramo.</p>'}${t.length?`<p class="mut">Números de cable: ${t.map(E).join(', ')}</p>`:''}
+ <h3>Láminas donde sigue</h3><div class="ch">${z.s.map(n=>`<button data-g="cs" data-a="${n}" aria-pressed="${n===sheet}">${E(sname(n))}</button>`).join('')}</div>${z.p.length?`<h3>Por dónde pasa</h3><table>${z.p.map(q=>`<tr><td>${A('cx',q[1],q[1]+(q[2]!==''?' pin '+q[2]:''))}</td><td>${E(q[3])}</td><td>${E(q[4])}</td></tr>`).join('')}</table>`:''}`}
+ else{const C=[...new Set(p.cn.map(q=>q[0]))].sort();o=`<h2>${E(p.t)}</h2><p>Toca un cable, su etiqueta o un conector. El circuito queda marcado también en las láminas donde continúa.</p><h3>Conectores</h3>${chips(C,'cp')}`}
+ $('inf').innerHTML=o;$('inf').scrollTop=0}
+async function goSheet(n){sheet=n;$('sh').value=n;if(!P[n]){$('inf').innerHTML='<p>Cargando lámina.</p>';try{P[n]=await load('p'+n)}catch(_){$('inf').innerHTML='<p class="wa">No se pudo descargar esta lámina. Revisa la conexión y elígela otra vez.</p>';return}}if(sheet!==n)return;const p=P[n],B=[];V.set(p.bx.map((x,i)=>x+(i<2?-150:150)));
+ if(sel>=0){for(const w of p.W)if(w[0]===sel)for(let i=0;i<w[2].length;i+=2)B.push([w[2][i],w[2][i+1]])}if(cx)for(const q of p.cn)if(q[0]===cx)B.push([q[1][0],q[1][1]],[q[1][2],q[1][3]]);
+ if(B.length){const X=B.map(q=>q[0]),Y=B.map(q=>q[1]),m=cx?1100:400;V.fit([Math.min(...X)-m,Math.min(...Y)-m,Math.max(...X)+m,Math.max(...Y)+m])}info()}
+
+// ubicaciones
+function drawU(c,s){if(!uim)return;c.save();if(dark())c.filter='invert(.92)';c.drawImage(uim,0,0);c.restore();if(uk)for(const q of D.UB[ul].b)if(q[0]===uk)box(c,q[1],s,1)}
+function tapU(x,y,t){let b=[t*1.4,null];for(const q of D.UB[ul].b){const d=near(x,y,q[1]);if(d<b[0])b=[d,q[0]]}uk=b[1];U.full();infoU()}
+const infoU=()=>{const l=D.UB[ul];$('ui2').innerHTML=uk?card(uk,'ubi'):`<h2>${E(l.t)}</h2><p>Toca una etiqueta y sigue su flecha hasta el componente.</p>${chips([...new Set(l.b.map(q=>q[0]))].sort(),'us')}`};
+async function showU(){const l=D.UB[ul];infoU();try{uim=await pic(l.f[0])}catch(_){$('ui2').innerHTML='<p class="wa">No se pudo descargar la vista. Revisa la conexión y elígela otra vez.</p>';return}U.set([-30,-30,l.f[1]+30,l.f[2]+30],3);const q=l.b.find(q=>q[0]===uk);if(q)U.fit([q[1][0]-420,q[1][1]-420,q[1][2]+420,q[1][3]+420])}
+function ubi(a){const[i,k]=(a||'0').split('/');ul=+i;uk=k||null;$('vo').style.maxWidth='none';$('vo').innerHTML=`<div class="lay" style="padding-top:0"><section><div class="bar"><select id="us" aria-label="Vista">${D.UB.map((l,j)=>`<option value="${j}"${j===ul?' selected':''}>${E(l.t)} (p. ${l.p})</option>`).join('')}</select></div><div class="vw" style="height:min(78vh,1000px)"><canvas id="uc" tabindex="0" aria-label="Ubicación de conectores"></canvas><div class="zz"><button data-z="i" aria-label="Acercar">+</button><button data-z="o" aria-label="Alejar">−</button><button data-z="f" aria-label="Ver completo">▢</button></div></div></section><aside id="ui2" aria-live="polite"></aside></div>`;U=Viewer($('uc'),drawU,tapU);showU()}
+
+const ob=new IntersectionObserver(L=>{for(const e of L)if(e.isIntersecting){const b=e.target;ob.unobserve(b);pic(b.dataset.im).then(i=>{const m=b.querySelector('img');m.src=i.src;m.style.filter=dark()?'invert(.92)':''}).catch(()=>{b.querySelector('span').textContent='No se pudo descargar la imagen. Revisa la conexión y vuelve a abrir esta sección.'})}},{rootMargin:'300px'});
+const figs=()=>document.querySelectorAll('#vo .fg').forEach(b=>ob.observe(b));
+async function zoomF(b){try{zo=await pic(b.dataset.im)}catch(_){return}$('dl').showModal();Z??=Viewer($('dc'),c=>{if(!zo)return;c.save();if(dark())c.filter='invert(.92)';c.drawImage(zo,0,0);c.restore()});Z.set([-20,-20,zo.width+20,zo.height+20],3)}
+$('dx').onclick=()=>$('dl').close();$('di').onclick=()=>Z.zoom(1.5);$('do').onclick=()=>Z.zoom(.67);$('df').onclick=()=>Z.fit();
+
+// navegación con regreso
+const here=()=>({v:view,a:arg,y:scrollY,sheet,sel,cx,ul,uk,MQ});
+const lab=t=>t.v==='planos'?sname(t.sheet)+(t.cx?', '+t.cx:''):t.v==='dia'?(t.a?(RC[t.a]?'código '+t.a:t.a):'la lista de fallas'):t.v==='ubi'?'ubicaciones'+(t.uk?', '+t.uk:''):t.v==='cx1'?t.a:TIT[t.v].toLowerCase();
+function show(v,a,y){view=v;arg=a;if(v!=='ubi')uk=null;for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.v===v);$('lay').hidden=v!=='planos';$('vo').hidden=v==='planos';$('vo').style.maxWidth='';$('bk').hidden=!trail.length;if(trail.length)$('bk').textContent='‹ Volver a '+lab(trail.at(-1));
+ if(v==='planos'){$('vo').innerHTML='';goSheet(sheet)}else if(v==='ubi')ubi(a);else{$('vo').innerHTML=v==='dia'?(a?RC[a]?cod(a):sec(a):dia0()):v==='med'?med():v==='mon'?mon():v==='fus'?fus(a):v==='pin'?pin(+a):v==='fun'?fun():card(a);figs()}
+ if(y!==undefined)scrollTo(0,y);else{const h=$('mhi');if(h)h.scrollIntoView({block:'center'});else if(a||trail.length)$('bk').scrollIntoView({block:'start'})}}
+function go(g,a){trail.push(here());if(trail.length>40)trail.shift();$('res').hidden=true;
+ if(g==='cod'||g==='dia')return show('dia',a);if(g==='fus'||g==='pin'||g==='ubi')return show(g,a);if(g==='med'){MQ=a;MS='';return show('med')}
+ if(g==='cx'){const c=D.CX[a];if(c.u.length)return show('ubi',c.u[0]+'/'+a);if(c.s){sheet=c.s[0];sel=-1;cx=a;return show('planos')}return show('cx1',a)}
+ if(g==='pl'){const[n,k]=a.split('/');sheet=+n;cx=k;sel=-1;return show('planos')}if(g==='ci'){sel=+a;cx=null;const s=D.NE[sel].s;if(view!=='planos'||!s.includes(sheet))sheet=s[0];return show('planos')}}
+const back=()=>{const t=trail.pop();if(!t)return;({sheet,sel,cx,MQ}=t);show(t.v,t.v==='ubi'?t.ul+(t.uk?'/'+t.uk:''):t.a,t.y)};
+$('bk').onclick=back;$('nav').onclick=e=>{const b=e.target.closest('button');if(b){trail=[];MQ='';show(b.dataset.v,null)}};
+const arr=e=>{if(innerWidth<=1000)e.scrollIntoView({block:'start'})};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.g==='cp'){cx=d.a;sel=-1;goSheet(sheet);arr($('vw'))}else if(d.g==='cs'){goSheet(+d.a);arr($('vw'))}else if(d.g==='us'){uk=d.a;showU();arr($('uc'))}
+ else if(d.g)go(d.g,d.a);else if(d.im)zoomF(b);else if(d.z)d.z==='f'?U.fit():U.zoom(d.z==='i'?1.5:.67);
+ else if(d.r||d.p){const[id,j,k,x]=(d.r||d.p).split('|'),T=ruta[id+j+k];if(d.r)T.push(x);else T.length=+x;const w=$(`ps-${j}-${k}`);w.innerHTML=paso(id,j,k);const q=w.querySelector('.pa,.re,.wa');if(q){const y=q.getBoundingClientRect();if(y.top<0||y.bottom>innerHeight)q.scrollIntoView({block:'center'})}}});
+$('ui').addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='fq'){F.q=v;$('fl').innerHTML=lista()}if(i==='fs'){F.s=v;$('fl').innerHTML=lista()}if(i==='mq'){MQ=v;$('ml').innerHTML=mlist();figs()}if(i==='ms'){MS=v;$('ml').innerHTML=mlist();figs()}});
+$('ui').addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='sh')goSheet(+v);if(i==='us'){ul=+v;arg=v;uk=null;showU()}if(i==='pp')show('pin',+v,scrollY)});
+$('tk').onclick=e=>{const u=e.target.closest('button')?.dataset.u;if(u)location.href=u};
+$('zi').onclick=()=>V.zoom(1.5);$('zo').onclick=()=>V.zoom(.67);$('zf').onclick=()=>V.fit();
+const big=o=>{$('vw').classList.toggle('big',o);$('zb').setAttribute('aria-pressed',o);document.body.style.overflow=o?'hidden':''};$('zb').onclick=()=>big(!$('vw').classList.contains('big'));
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('res').hidden=true;big(false)}});
+$('tc').onclick=()=>{colors=!colors;$('tc').setAttribute('aria-pressed',colors);V.full()};
+const step=d=>{const o=D.PL.map(p=>p[0]),i=o.indexOf(sheet);goSheet(o[(i+d+o.length)%o.length])};$('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
+const rt=new MutationObserver(()=>{V?.full();U?.full();document.querySelectorAll('.fg img').forEach(m=>m.style.filter=dark()?'invert(.92)':'')});rt.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// buscador
+$('q').oninput=()=>{const v=norm($('q').value.trim()),w=v.split(/\s+/);if(!D||!v){$('res').hidden=true;return}const all=s=>{s=norm(s);return w.every(k=>s.includes(k))},O=[];
+ const add=(p,g,a,b,t,k)=>O.push([p,`<button data-g="${g}" data-a="${E(a)}"><div><b>${E(b)}</b> ${E(t)}</div><span>${k}</span></button>`]);
+ for(const c of D.C)if(all('codigo '+c.c+' '+c.t))add(c.c===v?0:4,'cod',c.c,c.c,c.t,'Código');
+ for(const s of D.S)if(all(s.id+' '+s.t+' '+s.sub.map(x=>x.t).join(' '))||norm(s.id).replace('-','')===v)add(norm(s.id)===v||norm(s.id).replace('-','')===v?0:4,'dia',s.id,s.id,s.t,'Falla');
+ for(const k in D.CX)if(all(k+' '+D.CX[k].e.join(' ')))add(norm(k)===v?0:norm(k).startsWith(v)?2:5,'cx',k,k,D.CX[k].e[0]||'','Conector');
+ const vs=new Set;for(const g in D.NE)for(const q of D.NE[g].p)if(q[3]&&norm(q[3]).startsWith(v)&&/\d/.test(v)&&!vs.has(g+q[3])){vs.add(g+q[3]);add(norm(q[3])===v?1:6,'ci',g,q[3],(q[4]||q[1])+', '+sname(q[0]).split(':')[0],'Cable')}
+ for(const m of D.ST)if(all(m.c+' '+m.k))add(5,'med',m.c,m.c,m.k==='—'?'':m.k,'Medición');
+ for(const g of D.FT)for(const f of g[1])if(all('fusible '+g[0]+' '+f[0]+' '+f[2]))add(5.5,'fus',g[0]+'-'+f[0],g[0]+' ('+f[0]+')',f[2],'Fusible');
+ O.sort((a,b)=>a[0]-b[0]);$('res').innerHTML=O.length?O.slice(0,40).map(o=>o[1]).join(''):'<p>Sin resultados. Prueba con el código, el conector o una palabra como freno.</p>';$('res').hidden=false};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))$('res').hidden=true});
+
+function init(){for(const c of D.C)RC[c.c]=c;for(const s of D.S)RS[s.id]=s;
+ const N=Object.keys(D.CX).filter(k=>/^[A-Z]{1,3}\d/.test(k)&&!k.includes(' ')).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ rx=new RegExp(`\\[(\\d\\d)\\]|\\b([TMKEJ])-(\\d+)\\b|\\bfusible (I{1,2})(?: \\(|-)(\\d+)\\)?|(?<![\\w-])(${N.join('|')})(?![\\w])`,'g');
+ for(const s of D.S){const S=new Set,v=new Set,f=r=>{if(!r)return;if(r.x)(r.x.match(rx)||[]).forEach(k=>S.add(k));else if(r.n!==undefined&&!v.has(r.n)){v.add(r.n);const n=D.N[r.n];(n.q+' '+n.c.join(' ')).match(rx)?.forEach(k=>S.add(k));f(n.si);f(n.no)}};s.sub.forEach(b=>b.r.forEach(f));SK[s.id]=S}
+ $('sh').innerHTML=D.PL.map(p=>`<option value="${p[0]}">${E(p[1])} (p. ${p[0]})</option>`).join('');V=Viewer($('cv'),drawSheet,tapSheet)}
+async function boot(k){key=k||null;D=await load('datos',1);init();$('load').hidden=true;$('ui').hidden=false;if(k){try{localStorage.setItem('llave930e',k)}catch(_){}$('fgk').hidden=false;$('tk').hidden=false}
+ const h=location.hash.slice(1),m=/^lamina-(\d+)$/.exec(h),c=/^falla-(.+)$/.exec(h),t={fallas:'dia',mediciones:'med',monitor:'mon',ubicaciones:'ubi',fusibles:'fus',pines:'pin',funcionamiento:'fun'}[h];if(m&&D.PL.some(p=>p[0]===+m[1]))sheet=+m[1];show(c?'dia':t||'planos',c&&(RS[c[1]]||RC[c[1]])?c[1]:null,0)}
+const ask=m=>{$('lt').textContent='Abre los circuitos';$('lp').textContent=m||'Entra con el enlace que incluye la llave, o pégala aquí. Se recordará en este navegador.';$('kf').hidden=false};
+$('kf').onsubmit=async e=>{e.preventDefault();const k=/[0-9a-f]{32}/i.exec($('key').value);if(!k)return ask('La llave tiene 32 letras y números. Revisa que esté completa.');try{await boot(k[0].toLowerCase())}catch(x){ask(x.message==='red'?'No se pudieron descargar los datos. Revisa la conexión e intenta otra vez.':'Esa llave no abre los circuitos. Cópiala de nuevo.')}};
+$('fgk').onclick=()=>{try{localStorage.removeItem('llave930e')}catch(_){}location.href=location.pathname};
+(async()=>{let k=/^#k-([0-9a-f]{32})$/.exec(location.hash)?.[1];if(k)history.replaceState(null,'',location.pathname);else try{k=localStorage.getItem('llave930e')}catch(_){}
+ try{await boot(null)}catch(_){if(D)throw _;if(!k)return ask();try{await boot(k)}catch(x){ask(x.message==='red'?'No se pudieron descargar los datos. Revisa la conexión y recarga.':undefined)}}})();
+}
+</script></body></html>
